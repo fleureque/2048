@@ -1,10 +1,35 @@
+INPUTS = ["u", "d", "r", "l"]
+
 def welcome_player():
-    x = input("Welcome to 2048! Type anything to start. ")
+    x = input("Welcome to 2048! Type anything to start.\n> ")
     print("YAy!")
     grid = make_grid()
-    display_grid(grid)
+    main_loop(grid)
     
 
+def main_loop(grid):
+    game = True
+    while game:
+        display_grid(grid)
+        action = get_action()
+        work_on_action(action)
+        print("\033c", end="")
+        
+
+def get_action():
+    print("Make your move.")
+    valid_input = False
+    while not valid_input:
+        action = input("Type R for right, L for left, U for up, or D for down!\n> ").strip().lower()
+        if action in INPUTS:
+            return action
+        else:
+            print("Looks like you didn't enter a valid option. Please try again.")
+        
+    
+def work_on_action(action):
+    pass
+    
 def make_grid():
     grid = []
     #4 rows, 4 columns
@@ -15,6 +40,7 @@ def make_grid():
         grid.append(row)
     
     return grid
+    
     
 def display_grid(grid):
     print("-" * (6 * 4 + 5))
