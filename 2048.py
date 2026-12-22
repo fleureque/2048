@@ -10,15 +10,17 @@ def welcome_player():
     
 
 def main_loop(grid):
-    game = True
-    while game:
+    game_over = False
+    while not game_over:
         display_grid(grid)
         action = get_action()
         grid = work_on_action(action, grid)
-        #print("\033c", end="")
-        if grid == None:
+        grid, game_over = spawn_block(grid)
+        print("\033c", end="")
+        if game_over:
             print("Oops! The board is full now. Game over.")
-            game = False
+            break
+        
         
 
 def get_action():
@@ -65,12 +67,10 @@ def spawn_block(grid):
             if not item:
                 available_positions.append([row_counter, column_counter])
     
-    print(available_positions)
     
     if available_positions:
         game_over = False
         random_position = random.choice(available_positions)
-        print("i" + str(random_position))
         grid[random_position[0] - 1][random_position[1] - 1] = number
         game_over = False
     else:
