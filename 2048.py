@@ -67,12 +67,14 @@ def work_on_action(action, grid):
         second_loc = [0, 0]
         
         while True:
-            print("run 1")
+            print("run")
             if first_loc[1] == 3 and first_loc[0] < 3:
+                print("new row needs to start")
                 first_loc[0] += 1
                 first_loc[1] = 0
-            elif first_loc[1] == 3 and first_loc[0] < 2:
-                first_loc[0] += 1
+            elif first_loc[1] == 3 and first_loc[0] == 3:
+                print("ending")
+                break
             first_num = grid[first_loc[0]][first_loc[1]]
             second_num = grid[second_loc[0]][second_loc[1]]
             second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
