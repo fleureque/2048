@@ -148,6 +148,17 @@ def work_on_action(action, grid):
                 
     
     return grid
+  
+  
+def slide_nums_right(grid):
+    pass
+    #first location is column rightermost position - 1
+    #second_location = first_location, but with column + 1
+    #then if (not second_number and first number), swap second and first number
+    #move first location down one and second number too
+    #repeat until there can be no more shuffle
+    #move down a row
+    
     
     
 def spawn_block(grid):
