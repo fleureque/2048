@@ -152,3 +152,29 @@ def calculate_paddings(item):
     return [padding_1, padding_2]
         
 welcome_player()
+
+
+#ok so for the swipe!
+#consider going right.
+#first. implement the merging if the two numbers are the same.
+#
+#first_loc = [0, 0]
+#second_loc = [0, 1]
+#if grid[first_loc[0]][first_loc[1]] != 0:
+#if grid[first_loc[0]][first_loc[1]] == grid[second_loc[0]][second_loc[1]]:
+#grid[first_loc[0]][first_loc[1]] = 0
+#grid[second_loc[0]][second_loc[1]] *= 2
+#else: 
+#pass
+#if second_loc[1] < 3:
+    #first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+    #second_loc[1] += 1
+#else:
+    #new_row = True
+    #first_loc[1] = 0
+    #first_loc[0] += 1
+    #second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
+    
+#second_loc[1] += 1
+#if new_row:
+    #second
