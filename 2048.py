@@ -62,23 +62,33 @@ def work_on_action(action, grid):
         
             
     elif action == "r":
+        
         first_loc = [0, 0]
         second_loc = [0, 0]
         
         while True:
-            if first_loc[1] < 3:
-                second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
-                first_num = grid[first_loc[0]][first_loc[1]]
-                second_num = grid[second_loc[0]][second_loc[1]]
-                if first_num != 0:
-                    
-                    if first_num == second_num:
-                        grid[first_loc[0]][first_loc[1]] = 0
-                        grid[second_loc[0]][second_loc[1]] *= 2
-                else:
-                    return grid
-            else:
-                pass
+            print("run 1")
+            if first_loc[1] == 3 and first_loc[0] < 3:
+                first_loc[0] += 1
+                first_loc[1] = 0
+            elif first_loc[1] == 3 and first_loc[0] < 2:
+                first_loc[0] += 1
+            first_num = grid[first_loc[0]][first_loc[1]]
+            second_num = grid[second_loc[0]][second_loc[1]]
+            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
+                
+            print(second_loc)
+            if first_num != 0:
+    
+                if first_num == second_num:
+                    grid[first_loc[0]][first_loc[1]] = 0
+                    grid[second_loc[0]][second_loc[1]] *= 2
+            
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+                
+            
+            
+            
         
         #second_loc = [0, 1]
         #if grid[first_loc[0]][first_loc[1]] != 0:
