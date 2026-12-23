@@ -57,25 +57,52 @@ def work_on_action(action, grid):
     
     
     if action == "l":
-        location = [0, 3]#starting coordinate
-        new_row = False
-        number_copy = 12398
-        for i in range(4):
-            while location[1] > 0:
-                
-                if grid[location[0]][location[1]] != 0:
-                    if number_copy != 1:
-                        number_copy = grid[location[0]][location[1]]
-                    location[1] = location[1] - 1
-            location[0] = location[0] + 1
+        first_loc = [0, 3]#starting coordinate
+        
         
             
     elif action == "r":
-        location = [0, 0]
+        first_loc = [0, 0]
+        second_loc = [0, 0]
+        
+        while True:
+            if first_loc[1] < 3:
+                second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
+                first_num = grid[first_loc[0]][first_loc[1]]
+                second_num = grid[second_loc[0]][second_loc[1]]
+                if first_num != 0:
+                    
+                    if first_num == second_num:
+                        grid[first_loc[0]][first_loc[1]] = 0
+                        grid[second_loc[0]][second_loc[1]] *= 2
+                else:
+                    return grid
+            else:
+                pass
+        
+        #second_loc = [0, 1]
+        #if grid[first_loc[0]][first_loc[1]] != 0:
+        #if grid[first_loc[0]][first_loc[1]] == grid[second_loc[0]][second_loc[1]]:
+        #grid[first_loc[0]][first_loc[1]] = 0
+        #grid[second_loc[0]][second_loc[1]] *= 2
+        #else: 
+        #pass
+        #if second_loc[1] < 3:
+            ##this is for if theres no new row
+            #first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+            #second_loc[1] += 1
+        #else:
+            ##this is for a new row
+            #first_loc[1] = 0 - resets the column back to first index
+            #first_loc[0] += 1, adds 1 to the row counter
+            #second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1, makes the second location to count 1 right of the first
+        #now need to figure out how to universalise it
+
+
     elif action == "u":
-        location = [3, 0]
+        first_loc = [3, 0]
     elif action == "d":
-        location = [0, 0]
+        first_loc = [0, 0]
                 
     
     return grid
@@ -167,14 +194,13 @@ welcome_player()
 #else: 
 #pass
 #if second_loc[1] < 3:
+    ##this is for if theres no new row
     #first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
     #second_loc[1] += 1
 #else:
-    #new_row = True
-    #first_loc[1] = 0
-    #first_loc[0] += 1
-    #second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
-    
-#second_loc[1] += 1
-#if new_row:
-    #second
+    ##this is for a new row
+    #first_loc[1] = 0 - resets the column back to first index
+    #first_loc[0] += 1, adds 1 to the row counter
+    #second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1, makes the second location to count 1 right of the first
+#now need to figure out how to universalise it
+
