@@ -76,8 +76,9 @@ def work_on_action(action, grid):
                 print("ending")
                 break
             first_num = grid[first_loc[0]][first_loc[1]]
-            second_num = grid[second_loc[0]][second_loc[1]]
             second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
+            second_num = grid[second_loc[0]][second_loc[1]]
+            
                 
             print(second_loc)
             if first_num != 0:
