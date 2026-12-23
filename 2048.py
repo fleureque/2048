@@ -56,8 +56,35 @@ def get_action():
 def work_on_action(action, grid):
     
     
+    
+    
+    
     if action == "l":
         first_loc = [0, 3]#starting coordinate
+        second_loc = [0, 0]
+                
+        while True:
+            print("run")
+            if first_loc[1] == 0 and first_loc[0] < 3:
+                print("new row needs to start")
+                first_loc[0] += 1
+                first_loc[1] = 3
+            elif first_loc[1] == 0 and first_loc[0] == 3:
+                print("ending")
+                break
+            first_num = grid[first_loc[0]][first_loc[1]]
+            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
+            second_num = grid[second_loc[0]][second_loc[1]]
+            
+                
+            print(second_loc)
+            if first_num != 0:
+    
+                if first_num == second_num:
+                    grid[first_loc[0]][first_loc[1]] = 0
+                    grid[second_loc[0]][second_loc[1]] *= 2
+            
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
         
         
             
@@ -116,6 +143,8 @@ def work_on_action(action, grid):
         first_loc = [3, 0]
     elif action == "d":
         first_loc = [0, 0]
+        
+    
                 
     
     return grid
