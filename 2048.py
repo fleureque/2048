@@ -16,12 +16,31 @@ def main_loop(grid):
         action = get_action()
         grid = work_on_action(action, grid)
         grid, game_over = spawn_block(grid)
-        print("\033c", end="")
+        #print("\033c", end="")
         if game_over:
             print("Oops! The board is full now. Game over.")
             break
         
         
+def check_loc(grid, new_location, comparable):
+    #need to check if same number or if it's empty, as it needs to move up. 
+    #Iterate through until no more changes can be made?
+    #so repeat until doesn't work anymore.
+    #ie for going left:
+    #step 0: go to rightermost top column
+    #step 1:If != 0, store the number in 'a'
+    #if == 0, skip to step x
+    #step 2: go left by 1 spot, check if number is equal to a, and if so, clear first location and then multiply self by 2
+    #step 3: move left again and repeat. move onto step 4 once the leftmost column is reached (use 'while column > 1')
+    #step 4: move down a row (row counter += 1)
+    
+    #theres 2 cases that you need to consider. 1 is that the next coord is empty, so then you need to set it to 0. 
+    # the second case is that the next coord is the same as the current coordinate.
+    if grid[new_location[0]][new_location[1]] == comparable:
+        return True
+    else:
+        return False
+
 
 def get_action():
     print("Make your move.")
@@ -35,16 +54,29 @@ def get_action():
         
     
 def work_on_action(action, grid):
-    if action == "r":
-        for row in grid:
-            for item in row:
-                pass
-    elif action == "l":
-        pass
+    
+    
+    if action == "l":
+        location = [0, 3]#starting coordinate
+        new_row = False
+        number_copy = 12398
+        for i in range(4):
+            while location[1] > 0:
+                
+                if grid[location[0]][location[1]] != 0:
+                    if number_copy != 1:
+                        number_copy = grid[location[0]][location[1]]
+                    location[1] = location[1] - 1
+            location[0] = location[0] + 1
+        
+            
+    elif action == "r":
+        location = [0, 0]
     elif action == "u":
-        pass
-    else: #(action == "d")
-        pass
+        location = [3, 0]
+    elif action == "d":
+        location = [0, 0]
+                
     
     return grid
     
