@@ -137,6 +137,7 @@ def work_on_action(action, grid) -> tuple[list, int]:
         
     elif action == "d":
         first_loc = [3, 0]
+        grid = slide_nums_down(grid)
         
               
     
@@ -214,6 +215,34 @@ def slide_nums_up(grid) -> list:
     
     return grid
 
+
+def slide_nums_down(grid) -> list:
+    """Slides all numbers down"""
+    
+    arrow = 3 #start from the most downward
+    second_loc = [0, 0] 
+    #needs to iterate through columns instead of rows
+    for column_counter in range(4):
+        same = False
+        while not same:
+            copied = copy.deepcopy(grid)
+            while arrow > 0:
+                first_loc = [arrow, column_counter]
+                #second one should be directly upwards of it
+                second_loc[0], second_loc[1] = first_loc[0] - 1, first_loc[1]
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if first_num == 0 and second_num != 0:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                arrow -= 1
+                
+            if copied == grid:
+                same = True
+                
+            arrow = 3
+        
+    return grid
+    
 
 def slide_nums_left(grid) -> list:
     """Slides all numbers to the left"""
