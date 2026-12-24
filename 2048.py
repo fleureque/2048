@@ -74,9 +74,6 @@ def work_on_action(action, grid) -> tuple[list, int]:
                 if first_num == second_num:
                     grid, score_inc = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
-            
-        
-        
         
             
     elif action == "r":
@@ -108,8 +105,7 @@ def work_on_action(action, grid) -> tuple[list, int]:
     elif action == "d":
         first_loc = [0, 0]
         
-    
-                
+              
     
     return grid, score_inc
   
@@ -286,4 +282,10 @@ main()
 #SLIDE LEFT FUNCTION ✅
 #MERGE LEFT SELECTION ✅
 #SCORE COUNTER ✅
+#UP MERGE
+#UP SLIDE
+#MAKE NEWLY SPAWNED TILE A DIFFERENT COLOUR (THEN MAKE IT NORMAL COLOUR ONCE THE TURN'S OVER)
+#ACTUALLY IDK MAYBE I'LL FOLLOW THE OG GAME AND ASSIGN COLOURS TO EACH NUMBER? 
+#HM BUT THAT DOESNT MAKE AS MUCH SENSE
+#THEN THENTHNEN ADD A SLOW SWIPING ANIMATION WITH SLEEP FOR THE MERGE PASSES? BUT THATS SO MUCH LESS EFFICIENT
 #A PRETTIER END SCREEN 🟠
