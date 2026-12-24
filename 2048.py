@@ -117,7 +117,14 @@ def work_on_action(action, grid):
             
             if first_num:
                 if first_num == second_num:
-                    grid = change_grid(first_loc, second_loc, grid)
+                    grid = change_grid(second_loc, first_loc, grid)
+            #now need to select the new locations, so???
+            #uh, the first loc needs to move left by one.
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+            
+            
+            
+            
             #first loc is the one on the right.
             #second loc is the one on the left. the right one is the one that needs to be merged into, so every time you merge into first loc.
         
