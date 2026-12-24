@@ -57,8 +57,6 @@ def work_on_action(action, grid):
     
     
     
-    
-    
     if action == "l":
         first_loc = [0, 3]#starting coordinate
         second_loc = [0, 0]
@@ -90,7 +88,35 @@ def work_on_action(action, grid):
             
     elif action == "r":
         
-        first_loc = [0, 0]
+        #needs to go from right to left and swap first loc and second loc's comparison
+        #so actually you go from right to left.
+        #top row: look at the rightermost at the top, then select that as first pos.
+        #second pos is the one next to it.
+        #and you check if first pos is filled. if so and if numbers are the same then merge into first pos.
+        
+        
+        
+        
+        first_loc = [0, 3]
+        second_loc = [0, 0]
+        while True:
+            print("run")
+            if first_loc[1] == 0 and first_loc[0] < 3:
+                print("new row needs to start")
+                first_loc[0] += 1
+                first_loc[1] = 3
+            elif first_loc[1] == 0 and first_loc[0] == 3:
+                print("ending")
+                break
+            
+            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            #first loc is the one on the right.
+            #second loc is the one on the left. the right one is the one that needs to be merged into, so every time you merge into first loc.
+        
+        
+        """first_loc = [0, 0]
         second_loc = [0, 0]
         
         while True:
@@ -114,7 +140,7 @@ def work_on_action(action, grid):
                     grid[first_loc[0]][first_loc[1]] = 0
                     grid[second_loc[0]][second_loc[1]] *= 2
             
-            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]"""
                 
             
             
@@ -149,6 +175,11 @@ def work_on_action(action, grid):
     
     return grid
   
+  
+def get_num(loc, grid) -> int:
+    num = grid[loc[0]][loc[1]]
+    return num
+
   
 def slide_nums_right(grid):
     pass
