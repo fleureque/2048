@@ -10,17 +10,22 @@ def main():
     input("Welcome to 2048! Type anything to start.\n> ")
     print("YAy!")
     grid = make_grid()
-    main_loop(grid)
+    score, turns = main_loop(grid)
+    print("Oops! The board is full now. Game over.")
+    print(f"FINAL SCORE: {score}. TURNS TAKEN: {turns}")
     
 
-def main_loop(grid):
+def main_loop(grid) -> tuple[int, int]:
     """The main game loop."""
     
     score = 0
+    turns = 0
     
     game_over = False
     while not game_over:
-        print(f"SCORE: {score}")
+        
+        print(f"SCORE: {score}, TURNS: {turns}")
+        turns += 1
         display_grid(grid) 
         action = get_action()
         grid, score_inc = work_on_action(action, grid)
@@ -28,9 +33,9 @@ def main_loop(grid):
         grid, game_over = spawn_block(grid)
         #print("\033c", end="")
         if game_over:
-            print("Oops! The board is full now. Game over.")
-            print(f"FINAL SCORE: {score}")
             break
+    
+    return score, turns
         
 
 def get_action():
