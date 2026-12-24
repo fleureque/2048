@@ -3,14 +3,18 @@ import copy
 
 INPUTS = ["u", "d", "r", "l"]
 
-def welcome_player():
-    x = input("Welcome to 2048! Type anything to start.\n> ")
+def main():
+    """Main program hosting the game"""
+    
+    input("Welcome to 2048! Type anything to start.\n> ")
     print("YAy!")
     grid = make_grid()
     main_loop(grid)
     
 
 def main_loop(grid):
+    """pass"""
+    
     game_over = False
     while not game_over:
         display_grid(grid)
@@ -142,7 +146,6 @@ def change_grid(empty_loc, fill_loc, grid) -> list:
 
   
 def slide_nums_right(grid):
-    print("sliding numbers")
     #first location is column rightermost position - 1
     #second_location = first_location, but with column + 1
     #then if (not second_number and first number), swap second and first number
@@ -160,25 +163,16 @@ def slide_nums_right(grid):
         while not same:
             copied = copy.deepcopy(grid)
             while arrow > 0:
-                #print(arrow)
                 first_loc = [row_counter, arrow]
-                #print(first_loc)
                 second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
-                #print(f"First loc: {first_loc}. Second loc: {second_loc}")
                 first_num = get_num(first_loc, grid)
                 second_num = get_num(second_loc, grid)
                 if first_num == 0 and second_num != 0:
-                    #print(f"{first_num} = 0 and {second_num} != 0. Swapping numbers.")
                     grid = swap_nums(first_loc, second_loc, grid)
                 arrow -= 1
             
-            """print("BAAAAA")  
-            display_grid(copied)
-            display_grid(grid)
-            print("BAAAAAA")"""
             if copied == grid:
                 same = True
-                #print("THEYRE THE SAMEEEE")
                 
             arrow = 3
             
@@ -264,7 +258,7 @@ def calculate_paddings(item):
     
     return [padding_1, padding_2]
         
-welcome_player()
+main()
 
 
 #ok so for the swipe!
