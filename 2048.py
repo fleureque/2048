@@ -31,7 +31,7 @@ def main_loop(grid) -> tuple[int, int]:
         grid, score_inc = work_on_action(action, grid)
         score += score_inc
         grid, game_over = spawn_block(grid)
-        #print("\033c", end="")
+        print("\033c", end="")#COMMENT OUT THIS LINE TO STOP CLEARING
         if game_over:
             break
     
@@ -365,7 +365,10 @@ def display_grid(grid):
             print("|", end="")
             paddings = calculate_paddings(item)
             print(" " * paddings[0], end="")
-            print(item, end="")
+            if item:
+                print(item, end="")
+            else:
+                print(" ", end="")
             print(" " * paddings[1], end="")
         print("|")
         print_extra_bar()
