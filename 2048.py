@@ -118,8 +118,17 @@ def work_on_action(action, grid) -> tuple[list, int]:
                 first_loc[0] = 0
             #then the loop needs to end once it reaches the bottom of the last column. so 3 and 3.
             elif first_loc[1] == 3 and first_loc[0] == 3:
-                break                
-            pass
+                break            
+            
+            #second location should be right under first loc. so add 1 to row counter OH MY COORDINATES HAVE BEEN FLIPPED THIS WHOLE TIME SHOOT
+            second_loc[0], second_loc[1] = first_loc[0] + 1, first_loc[1]    
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            if first_num:
+                if first_num == second_num:
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
+            
         
         
     elif action == "d":
