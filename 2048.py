@@ -112,6 +112,12 @@ def work_on_action(action, grid):
             second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
             first_num = get_num(first_loc, grid)
             second_num = get_num(second_loc, grid)
+            
+            print(first_loc)
+            
+            if first_num:
+                if first_num == second_num:
+                    grid = change_grid(first_loc, second_loc, grid)
             #first loc is the one on the right.
             #second loc is the one on the left. the right one is the one that needs to be merged into, so every time you merge into first loc.
         
@@ -179,6 +185,12 @@ def work_on_action(action, grid):
 def get_num(loc, grid) -> int:
     num = grid[loc[0]][loc[1]]
     return num
+
+
+def change_grid(empty_loc, fill_loc, grid) -> list:
+    grid[empty_loc[0]][empty_loc[1]] = 0
+    grid[fill_loc[0]][fill_loc[1]] *= 2
+    return grid
 
   
 def slide_nums_right(grid):
