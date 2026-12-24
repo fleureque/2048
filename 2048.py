@@ -136,8 +136,27 @@ def work_on_action(action, grid) -> tuple[list, int]:
         
         
     elif action == "d":
-        first_loc = [3, 0]
+        """Downwards merge"""
+                
         grid = slide_nums_down(grid)
+        
+        first_loc = [3, 0]
+        second_loc = [0, 0]
+        while True:
+            if first_loc[0] == 0 and first_loc[1] < 3:
+                first_loc[1] += 1
+                first_loc[0] = 3
+            elif first_loc[1] == 3 and first_loc[0] == 0:
+                break            
+            
+            
+            second_loc[0], second_loc[1] = first_loc[0] - 1, first_loc[1]    
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            if first_num:
+                if first_num == second_num:
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
         
               
     
