@@ -13,11 +13,11 @@ def main():
     
 
 def main_loop(grid):
-    """pass"""
+    """The main game loop."""
     
     game_over = False
     while not game_over:
-        display_grid(grid)
+        display_grid(grid) 
         action = get_action()
         grid = work_on_action(action, grid)
         grid, game_over = spawn_block(grid)
@@ -26,28 +26,11 @@ def main_loop(grid):
             print("Oops! The board is full now. Game over.")
             break
         
-        
-def check_loc(grid, new_location, comparable):
-    #need to check if same number or if it's empty, as it needs to move up. 
-    #Iterate through until no more changes can be made?
-    #so repeat until doesn't work anymore.
-    #ie for going left:
-    #step 0: go to rightermost top column
-    #step 1:If != 0, store the number in 'a'
-    #if == 0, skip to step x
-    #step 2: go left by 1 spot, check if number is equal to a, and if so, clear first location and then multiply self by 2
-    #step 3: move left again and repeat. move onto step 4 once the leftmost column is reached (use 'while column > 1')
-    #step 4: move down a row (row counter += 1)
-    
-    #theres 2 cases that you need to consider. 1 is that the next coord is empty, so then you need to set it to 0. 
-    # the second case is that the next coord is the same as the current coordinate.
-    if grid[new_location[0]][new_location[1]] == comparable:
-        return True
-    else:
-        return False
 
 
 def get_action():
+    """Takes player input and validates answer, looping over."""
+    
     print("Make your move.")
     valid_input = False
     while not valid_input:
@@ -59,7 +42,7 @@ def get_action():
         
     
 def work_on_action(action, grid):
-    
+    """Processes the direction the player asked to move in."""
     
     
     if action == "l":
@@ -118,10 +101,8 @@ def work_on_action(action, grid):
             #uh, the first loc needs to move left by one.
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
             
-        slide_nums_right(grid)
+        grid = slide_nums_right(grid)
             
-
-
 
     elif action == "u":
         first_loc = [3, 0]
@@ -135,26 +116,24 @@ def work_on_action(action, grid):
   
   
 def get_num(loc, grid) -> int:
+    """Gets the value stored in given location on grid"""
+    
     num = grid[loc[0]][loc[1]]
+    
     return num
 
 
 def change_grid(empty_loc, fill_loc, grid) -> list:
+    """Part of the merging section - empties the grid at empty_loc, doubles value at fill_loc"""
+    
     grid[empty_loc[0]][empty_loc[1]] = 0
     grid[fill_loc[0]][fill_loc[1]] *= 2
+    
     return grid
 
   
-def slide_nums_right(grid):
-    #first location is column rightermost position - 1
-    #second_location = first_location, but with column + 1
-    #then if (not second_number and first number), swap second and first number
-    #move first location down one and second number too
-    #repeat until there can be no more shuffle
-    #move down a row
-    #probably use something similar to bubble sort - how does that work again? oh yes make arrow go down 1 every time yay
-    #move the index upon every pass, separate passes for different rows - something like that.
-    #okay so then use row counter and column counter, set the first loc to that each time.
+def slide_nums_right(grid) -> list:
+    """Slides all numbers to the right"""
     
     arrow = 3
     second_loc = [0, 0]
@@ -175,20 +154,23 @@ def slide_nums_right(grid):
                 same = True
                 
             arrow = 3
+    
+    return grid
             
         
         
-        
-    
-        
-        
 def swap_nums(loc_1, loc_2, grid) -> list:
+    """Swaps the values stored in the given locations (helpful for the sliding functions)"""
+    
     grid[loc_1[0]][loc_1[1]], grid[loc_2[0]][loc_2[1]] = grid[loc_2[0]][loc_2[1]], grid[loc_1[0]][loc_1[1]]
+    
     return grid
     
     
     
-def spawn_block(grid):
+def spawn_block(grid) -> tuple[list, bool]:
+    """Spawns a new number on the grid"""
+    
     #generate number to insert
     probability_point = random.randint(1, 10)
     if probability_point == 1:
@@ -219,7 +201,9 @@ def spawn_block(grid):
     
     
     
-def make_grid():
+def make_grid() -> list:
+    """Creates the initial grid with all-empty values"""
+    
     grid = []
     #4 rows, 4 columns
     for i in range(4):
@@ -236,6 +220,8 @@ def make_grid():
     
     
 def display_grid(grid):
+    """Renders the grid in a prettier format"""
+    
     print("-" * (6 * 4 + 5))
     for row in grid:
         for item in row:
@@ -250,7 +236,9 @@ def display_grid(grid):
         
         
 
-def calculate_paddings(item):
+def calculate_paddings(item) -> list:
+    """Calculates the space needed on both sides of the number"""
+    
     item = str(item)
     total_space = 6 - len(item)
     padding_1 = total_space//2
@@ -258,29 +246,6 @@ def calculate_paddings(item):
     
     return [padding_1, padding_2]
         
+        
 main()
-
-
-#ok so for the swipe!
-#consider going right.
-#first. implement the merging if the two numbers are the same.
-#
-#first_loc = [0, 0]
-#second_loc = [0, 1]
-#if grid[first_loc[0]][first_loc[1]] != 0:
-#if grid[first_loc[0]][first_loc[1]] == grid[second_loc[0]][second_loc[1]]:
-#grid[first_loc[0]][first_loc[1]] = 0
-#grid[second_loc[0]][second_loc[1]] *= 2
-#else: 
-#pass
-#if second_loc[1] < 3:
-    ##this is for if theres no new row
-    #first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
-    #second_loc[1] += 1
-#else:
-    ##this is for a new row
-    #first_loc[1] = 0 - resets the column back to first index
-    #first_loc[0] += 1, adds 1 to the row counter
-    #second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1, makes the second location to count 1 right of the first
-#now need to figure out how to universalise it
 
