@@ -46,48 +46,17 @@ def work_on_action(action, grid):
     
     
     if action == "l":
-        first_loc = [0, 3]#starting coordinate
-        second_loc = [0, 0]
+        """Right merge"""  
                 
-        while True:
-            if first_loc[1] == 0 and first_loc[0] < 3:
-                print("new row needs to start")
-                first_loc[0] += 1
-                first_loc[1] = 3
-            elif first_loc[1] == 0 and first_loc[0] == 3:
-                break
-            first_num = grid[first_loc[0]][first_loc[1]]
-            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
-            second_num = grid[second_loc[0]][second_loc[1]]
-            
-                
-            print(second_loc)
-            if first_num != 0:
-    
-                if first_num == second_num:
-                    grid[first_loc[0]][first_loc[1]] = 0
-                    grid[second_loc[0]][second_loc[1]] *= 2
-            
-            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
-        
-        
-            
-    elif action == "r":
-        
-        #needs to go from right to left and swap first loc and second loc's comparison
-        #so actually you go from right to left.
-        #top row: look at the rightermost at the top, then select that as first pos.
-        #second pos is the one next to it.
-        #and you check if first pos is filled. if so and if numbers are the same then merge into first pos.
-        
-        
-        first_loc = [0, 3]
+        first_loc = [0, 0]
         second_loc = [0, 0]
         while True:
             if first_loc[1] == 0 and first_loc[0] < 3:
+                #selection when new line is needed
                 first_loc[0] += 1
                 first_loc[1] = 3
-            elif first_loc[1] == 0 and first_loc[0] == 3:
+            elif first_loc[1] == 3 and first_loc[0] == 3:
+                #selection when last line is reached
                 break
             
             second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
@@ -97,8 +66,31 @@ def work_on_action(action, grid):
             if first_num:
                 if first_num == second_num:
                     grid = change_grid(second_loc, first_loc, grid)
-            #now need to select the new locations, so???
-            #uh, the first loc needs to move left by one.
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+            
+        grid = slide_nums_right(grid)
+        
+        
+            
+    elif action == "r":
+        """Right merge"""  
+        
+        first_loc = [0, 3]
+        second_loc = [0, 0]
+        while True:
+            if first_loc[1] == 0 and first_loc[0] < 3:
+                first_loc[0] += 1
+                first_loc[1] = 3
+            elif first_loc[1] == 0 and first_loc[1] == 0:
+                break
+            
+            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            
+            if first_num:
+                if first_num == second_num:
+                    grid = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
             
         grid = slide_nums_right(grid)
@@ -154,6 +146,31 @@ def slide_nums_right(grid) -> list:
                 same = True
                 
             arrow = 3
+    
+    return grid
+
+def slide_nums_left(grid) -> list:
+    """Slides all numbers to the left"""
+    
+    arrow = 0
+    second_loc = [0, 0]
+    for row, row_counter in zip(grid, range(4)):
+        same = False
+        while not same:
+            copied = copy.deepcopy(grid)
+            while arrow < 3:
+                first_loc = [row_counter, arrow]
+                second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if first_num == 0 and second_num != 0:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                arrow += 1
+            
+            if copied == grid:
+                same = True
+                
+            arrow = 0
     
     return grid
             
@@ -222,19 +239,28 @@ def make_grid() -> list:
 def display_grid(grid):
     """Renders the grid in a prettier format"""
     
-    print("-" * (6 * 4 + 5))
+    BAR = ("-" * (6 * 4 + 5))
+    
+    print(BAR)
     for row in grid:
+        print_extra_bar()
         for item in row:
             print("|", end="")
             paddings = calculate_paddings(item)
             print(" " * paddings[0], end="")
             print(item, end="")
             print(" " * paddings[1], end="")
-            
         print("|")
-        print("-" * (6 * 4 + 5))
+        print_extra_bar()
+        print(BAR)
         
         
+        
+        
+def print_extra_bar():
+    for i in range(4):
+        print("|" + " " * 6, end="")
+    print("|")
 
 def calculate_paddings(item) -> list:
     """Calculates the space needed on both sides of the number"""
