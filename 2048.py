@@ -118,6 +118,8 @@ def work_on_action(action, grid):
             #uh, the first loc needs to move left by one.
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
             
+        slide_nums_right(grid)
+            
 
 
 
@@ -154,17 +156,27 @@ def slide_nums_right(grid):
     #probably use something similar to bubble sort - how does that work again? oh yes make arrow go down 1 every time yay
     #move the index upon every pass, separate passes for different rows - something like that.
     #okay so then use row counter and column counter, set the first loc to that each time.
-    row_counter = -1
+    
     arrow = 3
     second_loc = [0, 0]
-    for row in grid:
-        row_counter += 1
-        first_loc = [row_counter, arrow]
-        second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
-        first_num = get_num(first_loc, grid)
-        second_num = get_num(second_loc, grid)
-        if not first_num and second_num:
-            grid = swap_nums(first_loc, second_loc, grid)
+    for row, row_counter in zip(grid, range(4)):
+        while True:
+            if arrow >= 0:
+                
+                first_loc = [row_counter, arrow]
+                print(first_loc)
+                second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if not first_num and second_num:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                #next you need to move everything down by one.
+                first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+                arrow -= 1
+            else:
+                break
+            
+        
         
         
     
