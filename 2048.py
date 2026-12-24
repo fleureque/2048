@@ -1,7 +1,7 @@
 import random
 import copy
 
-INPUTS = ["u", "d", "r", "l"]
+INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up"]
 
 
 def main():
@@ -56,7 +56,7 @@ def work_on_action(action, grid) -> tuple[list, int]:
     
     score_inc = 0
     
-    if action == "l":
+    if action in ["left", "a"]:
         """Left merge"""  
         
         grid = slide_nums_left(grid)
@@ -79,9 +79,11 @@ def work_on_action(action, grid) -> tuple[list, int]:
                 if first_num == second_num:
                     grid, score_inc = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+            
+        grid = slide_nums_left(grid)
         
             
-    elif action == "r":
+    elif action in ["right", "d"]:
         """Right merge"""  
         
         grid = slide_nums_right(grid)
@@ -104,8 +106,10 @@ def work_on_action(action, grid) -> tuple[list, int]:
                     grid, score_inc = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
             
+        grid = slide_nums_right(grid)
+            
 
-    elif action == "u":
+    elif action in ["up", "w"]:
         """Upwards merge"""
         
         grid = slide_nums_up(grid)
@@ -133,9 +137,11 @@ def work_on_action(action, grid) -> tuple[list, int]:
                     grid, score_inc = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
             
+        grid = slide_nums_up(grid)
+            
         
         
-    elif action == "d":
+    elif action in ["down", "s"]:
         """Downwards merge"""
                 
         grid = slide_nums_down(grid)
@@ -149,7 +155,6 @@ def work_on_action(action, grid) -> tuple[list, int]:
             elif first_loc[1] == 3 and first_loc[0] == 0:
                 break            
             
-            
             second_loc[0], second_loc[1] = first_loc[0] - 1, first_loc[1]    
             first_num = get_num(first_loc, grid)
             second_num = get_num(second_loc, grid)
@@ -157,8 +162,9 @@ def work_on_action(action, grid) -> tuple[list, int]:
                 if first_num == second_num:
                     grid, score_inc = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
+            
+        grid = slide_nums_down(grid)
         
-              
     
     return grid, score_inc
   
