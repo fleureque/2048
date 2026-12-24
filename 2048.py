@@ -27,7 +27,6 @@ def main_loop(grid):
             break
         
 
-
 def get_action():
     """Takes player input and validates answer, looping over."""
     
@@ -46,20 +45,22 @@ def work_on_action(action, grid):
     
     
     if action == "l":
-        """Right merge"""  
+        """Left merge"""  
                 
         first_loc = [0, 0]
         second_loc = [0, 0]
         while True:
-            if first_loc[1] == 0 and first_loc[0] < 3:
+            print(first_loc)
+            if first_loc[1] == 3 and first_loc[0] < 3:
+                print("New line needed")
                 #selection when new line is needed
                 first_loc[0] += 1
-                first_loc[1] = 3
+                first_loc[1] = 0
             elif first_loc[1] == 3 and first_loc[0] == 3:
-                #selection when last line is reached
+                print("ending")
                 break
             
-            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
+            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
             first_num = get_num(first_loc, grid)
             second_num = get_num(second_loc, grid)
             
@@ -68,7 +69,7 @@ def work_on_action(action, grid):
                     grid = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
             
-        grid = slide_nums_right(grid)
+        grid = slide_nums_left(grid)
         
         
             
@@ -149,6 +150,7 @@ def slide_nums_right(grid) -> list:
     
     return grid
 
+
 def slide_nums_left(grid) -> list:
     """Slides all numbers to the left"""
     
@@ -173,8 +175,7 @@ def slide_nums_left(grid) -> list:
             arrow = 0
     
     return grid
-            
-        
+                   
         
 def swap_nums(loc_1, loc_2, grid) -> list:
     """Swaps the values stored in the given locations (helpful for the sliding functions)"""
@@ -182,8 +183,7 @@ def swap_nums(loc_1, loc_2, grid) -> list:
     grid[loc_1[0]][loc_1[1]], grid[loc_2[0]][loc_2[1]] = grid[loc_2[0]][loc_2[1]], grid[loc_1[0]][loc_1[1]]
     
     return grid
-    
-    
+      
     
 def spawn_block(grid) -> tuple[list, bool]:
     """Spawns a new number on the grid"""
@@ -215,8 +215,7 @@ def spawn_block(grid) -> tuple[list, bool]:
         game_over = True
     
     return grid, game_over
-    
-    
+       
     
 def make_grid() -> list:
     """Creates the initial grid with all-empty values"""
@@ -235,7 +234,7 @@ def make_grid() -> list:
     
     return grid
     
-    
+   
 def display_grid(grid):
     """Renders the grid in a prettier format"""
     
@@ -253,14 +252,13 @@ def display_grid(grid):
         print("|")
         print_extra_bar()
         print(BAR)
-        
-        
-        
+              
         
 def print_extra_bar():
     for i in range(4):
         print("|" + " " * 6, end="")
     print("|")
+
 
 def calculate_paddings(item) -> list:
     """Calculates the space needed on both sides of the number"""
@@ -275,3 +273,10 @@ def calculate_paddings(item) -> list:
         
 main()
 
+
+
+##THINGS TO WORK ON
+#SLIDE LEFT FUNCTION
+#MERGE LEFT SELECTION
+#SCORE COUNTER
+#A PRETTIER END SCREEN
