@@ -3,6 +3,7 @@ import copy
 
 INPUTS = ["u", "d", "r", "l"]
 
+
 def main():
     """Main program hosting the game"""
     
@@ -15,15 +16,20 @@ def main():
 def main_loop(grid):
     """The main game loop."""
     
+    score = 0
+    
     game_over = False
     while not game_over:
+        print(f"SCORE: {score}")
         display_grid(grid) 
         action = get_action()
-        grid = work_on_action(action, grid)
+        grid, score_inc = work_on_action(action, grid)
+        score += score_inc
         grid, game_over = spawn_block(grid)
         #print("\033c", end="")
         if game_over:
             print("Oops! The board is full now. Game over.")
+            print(f"FINAL SCORE: {score}")
             break
         
 
@@ -40,9 +46,10 @@ def get_action():
             print("Looks like you didn't enter a valid option. Please try again.")
         
     
-def work_on_action(action, grid):
+def work_on_action(action, grid) -> tuple[list, int]:
     """Processes the direction the player asked to move in."""
     
+    score_inc = 0
     
     if action == "l":
         """Left merge"""  
@@ -65,7 +72,7 @@ def work_on_action(action, grid):
             
             if first_num:
                 if first_num == second_num:
-                    grid = change_grid(second_loc, first_loc, grid)
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
             
         
@@ -92,7 +99,7 @@ def work_on_action(action, grid):
             
             if first_num:
                 if first_num == second_num:
-                    grid = change_grid(second_loc, first_loc, grid)
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
             
 
@@ -104,7 +111,7 @@ def work_on_action(action, grid):
     
                 
     
-    return grid
+    return grid, score_inc
   
   
 def get_num(loc, grid) -> int:
@@ -115,13 +122,14 @@ def get_num(loc, grid) -> int:
     return num
 
 
-def change_grid(empty_loc, fill_loc, grid) -> list:
+def change_grid(empty_loc, fill_loc, grid) -> tuple[list, int]:
     """Part of the merging section - empties the grid at empty_loc, doubles value at fill_loc"""
     
     grid[empty_loc[0]][empty_loc[1]] = 0
     grid[fill_loc[0]][fill_loc[1]] *= 2
+    score_inc = grid[fill_loc[0]][fill_loc[1]]
     
-    return grid
+    return grid, score_inc
 
   
 def slide_nums_right(grid) -> list:
@@ -275,7 +283,7 @@ main()
 
 
 ##THINGS TO WORK ON
-#SLIDE LEFT FUNCTION
-#MERGE LEFT SELECTION
-#SCORE COUNTER
-#A PRETTIER END SCREEN
+#SLIDE LEFT FUNCTION ✅
+#MERGE LEFT SELECTION ✅
+#SCORE COUNTER ✅
+#A PRETTIER END SCREEN 🟠
