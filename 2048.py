@@ -106,6 +106,10 @@ def work_on_action(action, grid) -> tuple[list, int]:
             
 
     elif action == "u":
+        """Upwards merge"""
+        
+        grid = slide_nums_up(grid)
+        
         first_loc = [0, 0]
         second_loc = [0, 0]
         while True:
@@ -179,6 +183,34 @@ def slide_nums_right(grid) -> list:
                 same = True
                 
             arrow = 3
+    
+    return grid
+
+
+def slide_nums_up(grid) -> list:
+    """Slides all numbers upwards"""
+    
+    arrow = 0 #start from the most upward
+    second_loc = [0, 0] 
+    #needs to iterate through columns instead of rows
+    for column_counter in range(4):
+        same = False
+        while not same:
+            copied = copy.deepcopy(grid)
+            while arrow < 3:
+                first_loc = [arrow, column_counter]
+                #second one should be directly downwards of it
+                second_loc[0], second_loc[1] = first_loc[0] + 1, first_loc[1]
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if first_num == 0 and second_num != 0:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                arrow += 1
+                
+            if copied == grid:
+                same = True
+                
+            arrow = 0
     
     return grid
 
