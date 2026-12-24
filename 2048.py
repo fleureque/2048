@@ -44,7 +44,7 @@ def get_action():
     print("Make your move.")
     valid_input = False
     while not valid_input:
-        action = input("Type R for right, L for left, U for up, or D for down!\n> ").strip().lower()
+        action = input("Use WASD to control, or type direction out manually!\n> ").strip().lower()
         if action in INPUTS:
             return action
         else:
