@@ -95,8 +95,6 @@ def work_on_action(action, grid):
         #and you check if first pos is filled. if so and if numbers are the same then merge into first pos.
         
         
-        
-        
         first_loc = [0, 3]
         second_loc = [0, 0]
         while True:
@@ -113,8 +111,6 @@ def work_on_action(action, grid):
             first_num = get_num(first_loc, grid)
             second_num = get_num(second_loc, grid)
             
-            print(first_loc)
-            
             if first_num:
                 if first_num == second_num:
                     grid = change_grid(second_loc, first_loc, grid)
@@ -122,60 +118,7 @@ def work_on_action(action, grid):
             #uh, the first loc needs to move left by one.
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
             
-            
-            
-            
-            #first loc is the one on the right.
-            #second loc is the one on the left. the right one is the one that needs to be merged into, so every time you merge into first loc.
-        
-        
-        """first_loc = [0, 0]
-        second_loc = [0, 0]
-        
-        while True:
-            print("run")
-            if first_loc[1] == 3 and first_loc[0] < 3:
-                print("new row needs to start")
-                first_loc[0] += 1
-                first_loc[1] = 0
-            elif first_loc[1] == 3 and first_loc[0] == 3:
-                print("ending")
-                break
-            first_num = grid[first_loc[0]][first_loc[1]]
-            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
-            second_num = grid[second_loc[0]][second_loc[1]]
-            
-                
-            print(second_loc)
-            if first_num != 0:
-    
-                if first_num == second_num:
-                    grid[first_loc[0]][first_loc[1]] = 0
-                    grid[second_loc[0]][second_loc[1]] *= 2
-            
-            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]"""
-                
-            
-            
-            
-        
-        #second_loc = [0, 1]
-        #if grid[first_loc[0]][first_loc[1]] != 0:
-        #if grid[first_loc[0]][first_loc[1]] == grid[second_loc[0]][second_loc[1]]:
-        #grid[first_loc[0]][first_loc[1]] = 0
-        #grid[second_loc[0]][second_loc[1]] *= 2
-        #else: 
-        #pass
-        #if second_loc[1] < 3:
-            ##this is for if theres no new row
-            #first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
-            #second_loc[1] += 1
-        #else:
-            ##this is for a new row
-            #first_loc[1] = 0 - resets the column back to first index
-            #first_loc[0] += 1, adds 1 to the row counter
-            #second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1, makes the second location to count 1 right of the first
-        #now need to figure out how to universalise it
+
 
 
     elif action == "u":
@@ -201,13 +144,21 @@ def change_grid(empty_loc, fill_loc, grid) -> list:
 
   
 def slide_nums_right(grid):
-    pass
+    print("sliding numbers")
     #first location is column rightermost position - 1
     #second_location = first_location, but with column + 1
     #then if (not second_number and first number), swap second and first number
     #move first location down one and second number too
     #repeat until there can be no more shuffle
     #move down a row
+    #probably use something similar to bubble sort - how does that work again?
+    #move the index upon every pass, separate passes for different rows - something like that.
+    
+        
+        
+def swap_nums(loc_1, loc_2, grid) -> list:
+    grid[loc_1[0]][loc_1[1]], grid[loc_2[0]][loc_2[1]] = grid[loc_2[0]][loc_2[1]], grid[loc_1[0]][loc_1[1]]
+    return grid
     
     
     
