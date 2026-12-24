@@ -46,18 +46,17 @@ def work_on_action(action, grid):
     
     if action == "l":
         """Left merge"""  
+        
+        grid = slide_nums_left(grid)
                 
         first_loc = [0, 0]
         second_loc = [0, 0]
         while True:
-            print(first_loc)
             if first_loc[1] == 3 and first_loc[0] < 3:
-                print("New line needed")
                 #selection when new line is needed
                 first_loc[0] += 1
                 first_loc[1] = 0
             elif first_loc[1] == 3 and first_loc[0] == 3:
-                print("ending")
                 break
             
             second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
@@ -69,12 +68,14 @@ def work_on_action(action, grid):
                     grid = change_grid(second_loc, first_loc, grid)
             first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
             
-        grid = slide_nums_left(grid)
+        
         
         
             
     elif action == "r":
         """Right merge"""  
+        
+        grid = slide_nums_right(grid)
         
         first_loc = [0, 3]
         second_loc = [0, 0]
@@ -92,9 +93,7 @@ def work_on_action(action, grid):
             if first_num:
                 if first_num == second_num:
                     grid = change_grid(second_loc, first_loc, grid)
-            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
-            
-        grid = slide_nums_right(grid)
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
             
 
     elif action == "u":
