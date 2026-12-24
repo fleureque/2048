@@ -106,9 +106,24 @@ def work_on_action(action, grid) -> tuple[list, int]:
             
 
     elif action == "u":
-        first_loc = [3, 0]
-    elif action == "d":
         first_loc = [0, 0]
+        second_loc = [0, 0]
+        while True:
+            #need to make a new row when the counter has reached the bottom, so that would be row 3 and column less than 3 
+            #so then row is 0. 
+            if first_loc[0] == 3 and first_loc[1] < 3:
+                #after the reset the column needs to increase by 1. that's 1.
+                first_loc[1] += 1
+                #and then it goes back to the top so
+                first_loc[0] = 0
+            #then the loop needs to end once it reaches the bottom of the last column. so 3 and 3.
+            elif first_loc[1] == 3 and first_loc[0] == 3:
+                break                
+            pass
+        
+        
+    elif action == "d":
+        first_loc = [3, 0]
         
               
     
