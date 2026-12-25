@@ -8,13 +8,26 @@ INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up"]
 def main():
     """Main program hosting the game"""
     
-    input("Welcome to 2048! Type anything to start.\n> ")
-    print("YAy!")
-    grid = make_grid()
-    score, turns = main_loop(grid)
-    print("Oops! The board is full now. Game over.")
-    print(f"FINAL SCORE: {score}. TURNS TAKEN: {turns}")
+    while True:
+        input("Welcome to 2048! Type anything to start.\n> ")
+        print("YAy!")
+        grid = make_grid()
+        score, turns = main_loop(grid)
+        print("Oops! The board is full now. Game over.")
+        print(f"FINAL SCORE: {score}. TURNS TAKEN: {turns}")
+        get_play_again()
+        print("\033c", end="")
+        
     
+def get_play_again():
+    play_again = False
+    while not play_again:
+        action = input("Type 'Y' to play again!\n> ").strip().lower()
+        if action == "y":
+            play_again = True
+        else:
+            pass
+
 
 def main_loop(grid) -> tuple[int, int]:
     """The main game loop."""
@@ -441,8 +454,5 @@ main()
 #UP SLIDE ✅
 #PLAY AGAIN FEATURE INSTEAD OF ENDING PROGRAM
 #FILE WRITING SYSTEM TO KEEP TRACK OF OLD SCORE
-#MAKE NEWLY SPAWNED TILE A DIFFERENT COLOUR (THEN MAKE IT NORMAL COLOUR ONCE THE TURN'S OVER)
-#ACTUALLY IDK MAYBE I'LL FOLLOW THE OG GAME AND ASSIGN COLOURS TO EACH NUMBER? 
-#HM BUT THAT DOESNT MAKE AS MUCH SENSE
-#THEN THENTHNEN ADD A SLOW SWIPING ANIMATION WITH SLEEP FOR THE MERGE PASSES? BUT THATS SO MUCH LESS EFFICIENT
+#ACTUALLY IDK MAYBE I'LL FOLLOW THE OG GAME AND ASSIGN COLOURS TO EACH NUMBER?  ✅
 #A PRETTIER END SCREEN 🟠
