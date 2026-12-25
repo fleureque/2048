@@ -266,7 +266,6 @@ def slide_nums_up(grid : list) -> list:
     for column_counter in range(4):
         same = False
         while not same:
-            
             copied = copy.deepcopy(grid)
             while arrow < 3:
                 first_loc = [arrow, column_counter]
@@ -404,7 +403,6 @@ def display_grid(grid : list):
     BAR = ("-" * (6 * 4 + 5))
     
     print(BAR)
-    
     for row in grid:
         print_extra_bar()
         for item in row:
