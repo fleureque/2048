@@ -4,6 +4,7 @@ import copy
 INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up"]
 
 
+
 def main():
     """Main program hosting the game"""
     
@@ -392,7 +393,33 @@ def calculate_paddings(item) -> list:
     return [padding_1, padding_2]
         
         
+def ansi_stitch(item, mode) -> str:
+    COLOUR_PAIRINGS = {2: [204, 204, 255]}
+    FOREGROUND = "38;2;"
+    BACKGROUND = "48;2;"
+    
+    new_string = "\x1b["
+    
+    if mode == 0:
+        new_string += FOREGROUND
+    else:
+        new_string += BACKGROUND
+        
+    colour_string = ""
+    for colour in COLOUR_PAIRINGS[item]:
+        colour_string += str(colour) + ";"
+    colour_string = colour_string[0: -1]
+    new_string += colour_string
+    new_string += "m"
+    new_string += str(item)
+    new_string += "\x1b[0m"
+    
+    return new_string
+    
+    
+print(ansi_stitch(2, 0))      
 main()
+
 
 
 
