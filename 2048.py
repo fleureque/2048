@@ -1,0 +1,524 @@
+import random, copy
+
+INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up"]
+SAVE_INPUTS = ["new", "load", "x"]
+FILE_NAMING_GUIDE = """
+> You MUST avoid spaces and special characters
+> Try using snakecase (eg, 'snake_case') with underscoring and full lowercase
+> Avoid putting in a filetype - this program will automatically do it AFTER. Please only provide a NAME."""
+
+
+def main():
+    """Main program hosting the game"""
+    
+    while True:
+        #welcome player
+        input("Welcome to 2048! Type anything to start.\n> ")
+        print("YAy!")
+        
+        #set up game resources
+        grid = make_grid()
+        
+        #goes to main game loop
+        score, turns = main_loop(grid)
+        
+        #ends game with a message and display
+        print("Oops! The board is full now. Game over.")
+        print(f"FINAL SCORE: {score}. TURNS TAKEN: {turns}")
+        
+        #waits until player wants to play again, then clears board and iterates again
+        get_play_again()
+        print("\033c", end="")
+        
+    
+def get_play_again():
+    """Waits until player wants to play again"""
+    
+    play_again = False
+    while not play_again:
+        #asks player if they want to play again
+        action = input("Type 'Y' to play again!\n> ").strip().lower()
+        
+        #checks player's action
+        if action == "y":
+            #if they type 'y', the loop ends - so does the procedure
+            play_again = True
+        else:
+            pass
+
+
+def main_loop(grid : list) -> tuple[int, int]:
+    """The main game loop."""
+    
+    score = 0
+    turns = 0
+    
+    game_over = False
+    while not game_over:
+        
+        #display + edit stats
+        print(ansi_stitch("˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚", 0))
+        print(f"SCORE: {score}, TURNS: {turns}")
+        turns += 1
+        
+        #displays the grid
+        display_grid(grid) 
+        
+        #gets player's action
+        action = get_action()
+        
+        #modifies game variables based on action
+        grid, score_inc = work_on_action(action, grid)
+        score += score_inc
+        grid, game_over = spawn_block(grid)
+        
+        print("\033c", end="")#clears screen
+        
+        if game_over:
+            break #if game over, ends the program
+    
+    return score, turns
+        
+
+def get_action() -> str:
+    """Takes player input and validates answer, looping over."""
+    
+    print("Make your move.")
+    valid_input = False
+    while not valid_input:
+        action = input("Use WASD to control, or type direction out manually!\n> ").strip().lower()
+        if action in INPUTS:
+            return action
+        else:
+            print("Looks like you didn't enter a valid option. Please try again.")
+    
+    return action
+        
+    
+def work_on_action(action : str, grid : list) -> tuple[list, int]:
+    """Processes the direction the player asked to move in."""
+    
+    score_inc = 0
+    
+    if action in ["left", "a"]:
+        """Left merge"""  
+        
+        grid = slide_nums_left(grid)
+                
+        first_loc = [0, 0]
+        second_loc = [0, 0]
+        while True:
+            if first_loc[1] == 3 and first_loc[0] < 3:
+                #selection when new line is needed
+                first_loc[0] += 1
+                first_loc[1] = 0
+            elif first_loc[1] == 3 and first_loc[0] == 3:
+                break
+            
+            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            
+            if first_num:
+                if first_num == second_num:
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1]
+            
+        grid = slide_nums_left(grid)
+        
+            
+    elif action in ["right", "d"]:
+        """Right merge"""  
+        
+        grid = slide_nums_right(grid)
+        
+        first_loc = [0, 3]
+        second_loc = [0, 0]
+        while True:
+            if first_loc[1] == 0 and first_loc[0] < 3:
+                first_loc[0] += 1
+                first_loc[1] = 3
+            elif first_loc[1] == 0 and first_loc[1] == 0:
+                break
+            
+            second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            
+            if first_num:
+                if first_num == second_num:
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
+            
+        grid = slide_nums_right(grid)
+            
+
+    elif action in ["up", "w"]:
+        """Upwards merge"""
+        
+        grid = slide_nums_up(grid)
+        
+        first_loc = [0, 0]
+        second_loc = [0, 0]
+        while True:
+            #need to make a new row when the counter has reached the bottom, so that would be row 3 and column less than 3 
+            #so then row is 0. 
+            if first_loc[0] == 3 and first_loc[1] < 3:
+                #after the reset the column needs to increase by 1. that's 1.
+                first_loc[1] += 1
+                #and then it goes back to the top so
+                first_loc[0] = 0
+            #then the loop needs to end once it reaches the bottom of the last column. so 3 and 3.
+            elif first_loc[1] == 3 and first_loc[0] == 3:
+                break            
+            
+            #second location should be right under first loc. so add 1 to row counter OH MY COORDINATES HAVE BEEN FLIPPED THIS WHOLE TIME SHOOT
+            second_loc[0], second_loc[1] = first_loc[0] + 1, first_loc[1]    
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            if first_num:
+                if first_num == second_num:
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
+            
+        grid = slide_nums_up(grid)
+            
+        
+        
+    elif action in ["down", "s"]:
+        """Downwards merge"""
+                
+        grid = slide_nums_down(grid)
+        
+        first_loc = [3, 0]
+        second_loc = [0, 0]
+        while True:
+            if first_loc[0] == 0 and first_loc[1] < 3:
+                first_loc[1] += 1
+                first_loc[0] = 3
+            elif first_loc[1] == 3 and first_loc[0] == 0:
+                break            
+            
+            second_loc[0], second_loc[1] = first_loc[0] - 1, first_loc[1]    
+            first_num = get_num(first_loc, grid)
+            second_num = get_num(second_loc, grid)
+            if first_num:
+                if first_num == second_num:
+                    grid, score_inc = change_grid(second_loc, first_loc, grid)
+            first_loc[0], first_loc[1] = second_loc[0], second_loc[1] 
+            
+        grid = slide_nums_down(grid)
+        
+    
+    return grid, score_inc
+  
+  
+def get_num(loc : list, grid : list) -> int:
+    """Gets the value stored in given location on grid"""
+    
+    num = grid[loc[0]][loc[1]]
+    
+    return num
+
+
+def change_grid(empty_loc : list, fill_loc : list, grid : list) -> tuple[list, int]:
+    """Part of the merging section - empties the grid at empty_loc, doubles value at fill_loc"""
+    
+    grid[empty_loc[0]][empty_loc[1]] = 0
+    grid[fill_loc[0]][fill_loc[1]] *= 2
+    score_inc = grid[fill_loc[0]][fill_loc[1]]
+    
+    return grid, score_inc
+
+  
+def slide_nums_right(grid : list) -> list:
+    """Slides all numbers to the right"""
+    
+    arrow = 3
+    second_loc = [0, 0]
+    for row, row_counter in zip(grid, range(4)):
+        same = False
+        while not same:
+            copied = copy.deepcopy(grid)
+            while arrow > 0:
+                first_loc = [row_counter, arrow]
+                second_loc[0], second_loc[1] = first_loc[0], first_loc[1] - 1
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if first_num == 0 and second_num != 0:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                arrow -= 1
+            
+            if copied == grid:
+                same = True
+                
+            arrow = 3
+    
+    return grid
+
+
+def slide_nums_up(grid : list) -> list:
+    """Slides all numbers upwards"""
+    
+    arrow = 0 #start from the most upward
+    second_loc = [0, 0] 
+    #needs to iterate through columns instead of rows
+    for column_counter in range(4):
+        same = False
+        while not same:
+            
+            copied = copy.deepcopy(grid)
+            while arrow < 3:
+                first_loc = [arrow, column_counter]
+                #second one should be directly downwards of it
+                second_loc[0], second_loc[1] = first_loc[0] + 1, first_loc[1]
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if first_num == 0 and second_num != 0:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                arrow += 1
+                
+            if copied == grid:
+                same = True
+                
+            arrow = 0
+    
+    return grid
+
+
+def slide_nums_down(grid : list) -> list:
+    """Slides all numbers down"""
+    
+    arrow = 3 #start from the most downward
+    second_loc = [0, 0] 
+    #needs to iterate through columns instead of rows
+    for column_counter in range(4):
+        same = False
+        while not same:
+            copied = copy.deepcopy(grid)
+            while arrow > 0:
+                first_loc = [arrow, column_counter]
+                #second one should be directly upwards of it
+                second_loc[0], second_loc[1] = first_loc[0] - 1, first_loc[1]
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if first_num == 0 and second_num != 0:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                arrow -= 1
+                
+            if copied == grid:
+                same = True
+                
+            arrow = 3
+        
+    return grid
+    
+
+def slide_nums_left(grid : list) -> list:
+    """Slides all numbers to the left"""
+    
+    arrow = 0
+    second_loc = [0, 0]
+    for row, row_counter in zip(grid, range(4)):
+        same = False
+        while not same:
+            copied = copy.deepcopy(grid)
+            while arrow < 3:
+                first_loc = [row_counter, arrow]
+                second_loc[0], second_loc[1] = first_loc[0], first_loc[1] + 1
+                first_num = get_num(first_loc, grid)
+                second_num = get_num(second_loc, grid)
+                if first_num == 0 and second_num != 0:
+                    grid = swap_nums(first_loc, second_loc, grid)
+                arrow += 1
+            
+            if copied == grid:
+                same = True
+                
+            arrow = 0
+    
+    return grid
+                   
+        
+def swap_nums(loc_1 : list, loc_2 : list, grid : list) -> list:
+    """Swaps the values stored in the given locations (helpful for the sliding functions)"""
+    
+    grid[loc_1[0]][loc_1[1]], grid[loc_2[0]][loc_2[1]] = grid[loc_2[0]][loc_2[1]], grid[loc_1[0]][loc_1[1]]
+    
+    return grid
+      
+    
+def spawn_block(grid : list) -> tuple[list, bool]:
+    """Spawns a new number on the grid"""
+    
+    #generate number to insert
+    probability_point = random.randint(1, 10)
+    if probability_point == 1:
+        number = 4
+    else:
+        number = 2
+        
+    available_positions = []
+    row_counter = 0
+    for row in grid:
+        row_counter += 1
+        column_counter = 0
+        for item in row:
+            column_counter += 1
+            if not item:
+                available_positions.append([row_counter, column_counter])
+    
+    
+    if available_positions:
+        game_over = False
+        random_position = random.choice(available_positions)
+        grid[random_position[0] - 1][random_position[1] - 1] = number
+        game_over = False
+    else:
+        game_over = True
+    
+    return grid, game_over
+       
+    
+def make_grid() -> list:
+    """Creates the initial grid with all-empty values"""
+    
+    grid = []
+    #4 rows, 4 columns
+    for i in range(4):
+        row = []
+        for i in range(4):#make columns in the grid
+            row.append(0)
+        grid.append(row)
+    
+    for i in range(2):
+        grid, game_over = spawn_block(grid)
+    
+    
+    return grid
+    
+   
+def display_grid(grid : list):
+    """Renders the grid in a prettier format"""
+    
+    BAR = ("-" * (6 * 4 + 5))
+    
+    print(BAR)
+    
+    for row in grid:
+        print_extra_bar()
+        for item in row:
+            print("|", end="")
+            paddings = calculate_paddings(item)
+            print(" " * paddings[0], end="")
+            if item:
+                print(ansi_stitch(item, 0), end="")
+            else:
+                print(" ", end="")
+            print(" " * paddings[1], end="")
+        print("|")
+        print_extra_bar()
+        print(BAR)
+              
+        
+def print_extra_bar():
+    for i in range(4):
+        print("|" + " " * 6, end="")
+    print("|")
+
+
+def calculate_paddings(item : int) -> list:
+    """Calculates the space needed on both sides of the number"""
+    
+    text = str(item)
+    total_space = 6 - len(text)
+    padding_1 = total_space//2
+    padding_2 = total_space - padding_1
+    
+    return [padding_1, padding_2]
+        
+        
+def ansi_stitch(item, mode : int) -> str:
+    COLOUR_PAIRINGS = {
+    "˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚": [255, 209, 220],
+    2: [234, 114, 134],
+    4: [234, 178, 129],
+    8: [227, 225, 159],
+    16: [169, 196, 132],
+    32: [93, 147, 123],
+    64: [160, 124, 167],
+    128: [244, 164, 191],
+    256: [245, 209, 182],
+    512: [163, 178, 210],
+    1024: [191, 222, 216],
+    2048: [191, 121, 109]
+    }
+    FOREGROUND = "38;2;"
+    BACKGROUND = "48;2;"
+    
+    new_string = "\x1b["
+    
+    if mode == 0:
+        new_string += FOREGROUND
+    else:
+        new_string += BACKGROUND
+        
+    colour_string = ""
+    for colour in COLOUR_PAIRINGS[item]:
+        colour_string += str(colour) + ";"
+    colour_string = colour_string[0: -1]
+    new_string += colour_string
+    new_string += "m"
+    new_string += str(item)
+    new_string += "\x1b[0m"
+    
+    return new_string
+  
+
+def get_save_action():
+    valid = False
+    while not valid:
+        action = input("Enter 'new' to create a new storage file or 'load' to load an existing one. Or type 'x' to cancel.\n> ").strip().lower()
+        if action in SAVE_INPUTS:
+            valid = True
+        else:
+            pass
+    
+    return action
+  
+  
+def save_game(grid):
+    action = get_save_action()
+    if action == "new":
+        create_file()
+    elif action == "load":
+        pass
+    elif action == "x":
+        pass
+    
+
+
+def create_file():
+    name = get_file_name()
+    
+    
+def get_file_name():
+    file_name = input("What would you like to name your file? (Type '?' to learn about file naming conventions)\n> ")
+       
+       
+
+main()
+
+
+
+
+##THINGS TO WORK ON
+#SLIDE LEFT FUNCTION ✅
+#MERGE LEFT SELECTION ✅
+#SCORE COUNTER ✅
+#UP MERGE ✅
+#UP SLIDE ✅
+#PLAY AGAIN FEATURE INSTEAD OF ENDING PROGRAM
+#FILE WRITING SYSTEM TO KEEP TRACK OF OLD SCORE
+#ACTUALLY IDK MAYBE I'LL FOLLOW THE OG GAME AND ASSIGN COLOURS TO EACH NUMBER?  ✅
+#A PRETTIER END SCREEN 🟠
