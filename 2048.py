@@ -1,6 +1,11 @@
 import random, copy
 
 INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up"]
+SAVE_INPUTS = ["new", "load", "x"]
+FILE_NAMING_GUIDE = """
+> You MUST avoid spaces and special characters
+> Try using snakecase (eg, 'snake_case') with underscoring and full lowercase
+> Avoid putting in a filetype - this program will automatically do it AFTER. Please only provide a NAME."""
 
 
 def main():
@@ -466,8 +471,40 @@ def ansi_stitch(item, mode : int) -> str:
     new_string += "\x1b[0m"
     
     return new_string
+  
+
+def get_save_action():
+    valid = False
+    while not valid:
+        action = input("Enter 'new' to create a new storage file or 'load' to load an existing one. Or type 'x' to cancel.\n> ").strip().lower()
+        if action in SAVE_INPUTS:
+            valid = True
+        else:
+            pass
     
+    return action
+  
+  
+def save_game(grid):
+    action = get_save_action()
+    if action == "new":
+        create_file()
+    elif action == "load":
+        pass
+    elif action == "x":
+        pass
+    
+
+
+def create_file():
+    name = get_file_name()
+    
+    
+def get_file_name():
+    file_name = input("What would you like to name your file? (Type '?' to learn about file naming conventions)\n> ")
        
+       
+
 main()
 
 
