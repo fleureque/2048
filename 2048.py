@@ -403,6 +403,7 @@ def display_grid(grid : list):
     BAR = ("-" * (6 * 4 + 5))
     
     print(BAR)
+    
     for row in grid:
         print_extra_bar()
         for item in row:
@@ -500,8 +501,22 @@ def create_file():
     name = get_file_name()
     
     
-def get_file_name():
-    file_name = input("What would you like to name your file? (Type '?' to learn about file naming conventions)\n> ")
+def get_file_name() -> str:
+    valid_name = False
+    while not valid_name:
+        file_name = input("What would you like to name your file? (Type '?' to learn about file naming conventions)\n> ").lower().strip()
+        if file_name == "?":
+            print(FILE_NAMING_GUIDE)
+        elif "." in file_name:
+            print("Please do not include any filetypes.")
+        elif not file_name.isalnum():
+            print("Please only use letters in the english alphabet.")
+        else:
+            file_name += ".txt"
+            valid_name = True
+                
+    return file_name
+        
        
        
 
