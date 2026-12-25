@@ -367,7 +367,7 @@ def display_grid(grid):
             paddings = calculate_paddings(item)
             print(" " * paddings[0], end="")
             if item:
-                print(item, end="")
+                print(ansi_stitch(item, 0), end="")
             else:
                 print(" ", end="")
             print(" " * paddings[1], end="")
@@ -394,7 +394,18 @@ def calculate_paddings(item) -> list:
         
         
 def ansi_stitch(item, mode) -> str:
-    COLOUR_PAIRINGS = {2: [204, 204, 255]}
+    COLOUR_PAIRINGS = {2: [234, 114, 134],
+    4: [234, 178, 129],
+    8: [227, 225, 159],
+    16: [169, 196, 132],
+    32: [93, 147, 123],
+    64: [160, 124, 167],
+    128: [244, 164, 191],
+    256: [245, 209, 182],
+    512: [163, 178, 210],
+    1024: [191, 222, 216],
+    2048: [191, 121, 109]
+    }
     FOREGROUND = "38;2;"
     BACKGROUND = "48;2;"
     
@@ -416,8 +427,7 @@ def ansi_stitch(item, mode) -> str:
     
     return new_string
     
-    
-print(ansi_stitch(2, 0))      
+       
 main()
 
 
