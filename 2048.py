@@ -515,11 +515,17 @@ def get_file_name() -> str:
     valid_name = False
     while not valid_name:
         file_name = input("What would you like to name your file? (Type '?' to learn about file naming conventions)\n> ").lower().strip()
+        
+        scoreless_name = ""
+        for char in file_name:
+            if char != "_":
+                scoreless_name += char
+        
         if file_name == "?":
             print(FILE_NAMING_GUIDE)
         elif "." in file_name:
             print("Please do not include any filetypes.")
-        elif not file_name.isalnum():
+        elif not scoreless_name.isalnum():
             print("Please only use letters in the english alphabet.")
         else:
             try:
