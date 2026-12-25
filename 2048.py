@@ -52,6 +52,7 @@ def main_loop(grid : list) -> tuple[int, int]:
     while not game_over:
         
         #display + edit stats
+        print(ansi_stitch("˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚", 0))
         print(f"SCORE: {score}, TURNS: {turns}")
         turns += 1
         
@@ -74,7 +75,7 @@ def main_loop(grid : list) -> tuple[int, int]:
     return score, turns
         
 
-def get_action():
+def get_action() -> str:
     """Takes player input and validates answer, looping over."""
     
     print("Make your move.")
@@ -85,6 +86,8 @@ def get_action():
             return action
         else:
             print("Looks like you didn't enter a valid option. Please try again.")
+    
+    return action
         
     
 def work_on_action(action : str, grid : list) -> tuple[list, int]:
@@ -428,8 +431,10 @@ def calculate_paddings(item : int) -> list:
     return [padding_1, padding_2]
         
         
-def ansi_stitch(item : int, mode : int) -> str:
-    COLOUR_PAIRINGS = {2: [234, 114, 134],
+def ansi_stitch(item, mode : int) -> str:
+    COLOUR_PAIRINGS = {
+    "˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚": [255, 209, 220],
+    2: [234, 114, 134],
     4: [234, 178, 129],
     8: [227, 225, 159],
     16: [169, 196, 132],
