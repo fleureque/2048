@@ -1,6 +1,6 @@
 import random, copy
 
-INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up"]
+INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up", "save"]
 SAVE_INPUTS = ["new", "load", "x"]
 FILE_NAMING_GUIDE = """
 > You MUST avoid spaces and special characters
@@ -68,9 +68,14 @@ def main_loop(grid : list) -> tuple[int, int]:
         action = get_action()
         
         #modifies game variables based on action
-        grid, score_inc = work_on_action(action, grid)
-        score += score_inc
-        grid, game_over = spawn_block(grid)
+        if action == "save":
+            save_game(grid)
+            turns -= 1
+            
+        else:
+            grid, score_inc = work_on_action(action, grid)
+            score += score_inc
+            grid, game_over = spawn_block(grid)
         
         print("\033c", end="")#clears screen
         
@@ -489,7 +494,9 @@ def get_save_action():
 def save_game(grid):
     action = get_save_action()
     if action == "new":
-        create_file()
+        file_name = get_file_name()
+        write_save(file_name, grid)
+        
     elif action == "load":
         pass
     elif action == "x":
@@ -497,8 +504,11 @@ def save_game(grid):
     
 
 
-def create_file():
-    name = get_file_name()
+def write_save(file_name : str, grid : list):
+    with open(file_name, "w") as save:
+        save.write("\n")
+        save.write(str(grid))
+        
     
     
 def get_file_name() -> str:
@@ -512,8 +522,11 @@ def get_file_name() -> str:
         elif not file_name.isalnum():
             print("Please only use letters in the english alphabet.")
         else:
-            file_name += ".txt"
-            valid_name = True
+            try:
+                file_name += ".txt"
+                valid_name = True
+            except:
+                print("Looks like there was an error creating that file. Please try inputting another name.")
                 
     return file_name
         
