@@ -1,35 +1,48 @@
-import random
-import copy
+import random, copy
 
 INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up"]
-
 
 
 def main():
     """Main program hosting the game"""
     
     while True:
+        #welcome player
         input("Welcome to 2048! Type anything to start.\n> ")
         print("YAy!")
+        
+        #set up game resources
         grid = make_grid()
+        
+        #goes to main game loop
         score, turns = main_loop(grid)
+        
+        #ends game with a message and display
         print("Oops! The board is full now. Game over.")
         print(f"FINAL SCORE: {score}. TURNS TAKEN: {turns}")
+        
+        #waits until player wants to play again, then clears board and iterates again
         get_play_again()
         print("\033c", end="")
         
     
 def get_play_again():
+    """Waits until player wants to play again"""
+    
     play_again = False
     while not play_again:
+        #asks player if they want to play again
         action = input("Type 'Y' to play again!\n> ").strip().lower()
+        
+        #checks player's action
         if action == "y":
+            #if they type 'y', the loop ends - so does the procedure
             play_again = True
         else:
             pass
 
 
-def main_loop(grid) -> tuple[int, int]:
+def main_loop(grid : list) -> tuple[int, int]:
     """The main game loop."""
     
     score = 0
@@ -38,16 +51,25 @@ def main_loop(grid) -> tuple[int, int]:
     game_over = False
     while not game_over:
         
+        #display + edit stats
         print(f"SCORE: {score}, TURNS: {turns}")
         turns += 1
+        
+        #displays the grid
         display_grid(grid) 
+        
+        #gets player's action
         action = get_action()
+        
+        #modifies game variables based on action
         grid, score_inc = work_on_action(action, grid)
         score += score_inc
         grid, game_over = spawn_block(grid)
-        print("\033c", end="")#COMMENT OUT THIS LINE TO STOP CLEARING
+        
+        print("\033c", end="")#clears screen
+        
         if game_over:
-            break
+            break #if game over, ends the program
     
     return score, turns
         
@@ -65,7 +87,7 @@ def get_action():
             print("Looks like you didn't enter a valid option. Please try again.")
         
     
-def work_on_action(action, grid) -> tuple[list, int]:
+def work_on_action(action : str, grid : list) -> tuple[list, int]:
     """Processes the direction the player asked to move in."""
     
     score_inc = 0
@@ -183,7 +205,7 @@ def work_on_action(action, grid) -> tuple[list, int]:
     return grid, score_inc
   
   
-def get_num(loc, grid) -> int:
+def get_num(loc : list, grid : list) -> int:
     """Gets the value stored in given location on grid"""
     
     num = grid[loc[0]][loc[1]]
@@ -191,7 +213,7 @@ def get_num(loc, grid) -> int:
     return num
 
 
-def change_grid(empty_loc, fill_loc, grid) -> tuple[list, int]:
+def change_grid(empty_loc : list, fill_loc : list, grid : list) -> tuple[list, int]:
     """Part of the merging section - empties the grid at empty_loc, doubles value at fill_loc"""
     
     grid[empty_loc[0]][empty_loc[1]] = 0
@@ -201,7 +223,7 @@ def change_grid(empty_loc, fill_loc, grid) -> tuple[list, int]:
     return grid, score_inc
 
   
-def slide_nums_right(grid) -> list:
+def slide_nums_right(grid : list) -> list:
     """Slides all numbers to the right"""
     
     arrow = 3
@@ -227,7 +249,7 @@ def slide_nums_right(grid) -> list:
     return grid
 
 
-def slide_nums_up(grid) -> list:
+def slide_nums_up(grid : list) -> list:
     """Slides all numbers upwards"""
     
     arrow = 0 #start from the most upward
@@ -255,7 +277,7 @@ def slide_nums_up(grid) -> list:
     return grid
 
 
-def slide_nums_down(grid) -> list:
+def slide_nums_down(grid : list) -> list:
     """Slides all numbers down"""
     
     arrow = 3 #start from the most downward
@@ -283,7 +305,7 @@ def slide_nums_down(grid) -> list:
     return grid
     
 
-def slide_nums_left(grid) -> list:
+def slide_nums_left(grid : list) -> list:
     """Slides all numbers to the left"""
     
     arrow = 0
@@ -309,7 +331,7 @@ def slide_nums_left(grid) -> list:
     return grid
                    
         
-def swap_nums(loc_1, loc_2, grid) -> list:
+def swap_nums(loc_1 : list, loc_2 : list, grid : list) -> list:
     """Swaps the values stored in the given locations (helpful for the sliding functions)"""
     
     grid[loc_1[0]][loc_1[1]], grid[loc_2[0]][loc_2[1]] = grid[loc_2[0]][loc_2[1]], grid[loc_1[0]][loc_1[1]]
@@ -317,7 +339,7 @@ def swap_nums(loc_1, loc_2, grid) -> list:
     return grid
       
     
-def spawn_block(grid) -> tuple[list, bool]:
+def spawn_block(grid : list) -> tuple[list, bool]:
     """Spawns a new number on the grid"""
     
     #generate number to insert
@@ -367,7 +389,7 @@ def make_grid() -> list:
     return grid
     
    
-def display_grid(grid):
+def display_grid(grid : list):
     """Renders the grid in a prettier format"""
     
     BAR = ("-" * (6 * 4 + 5))
@@ -395,18 +417,18 @@ def print_extra_bar():
     print("|")
 
 
-def calculate_paddings(item) -> list:
+def calculate_paddings(item : int) -> list:
     """Calculates the space needed on both sides of the number"""
     
-    item = str(item)
-    total_space = 6 - len(item)
+    text = str(item)
+    total_space = 6 - len(text)
     padding_1 = total_space//2
     padding_2 = total_space - padding_1
     
     return [padding_1, padding_2]
         
         
-def ansi_stitch(item, mode) -> str:
+def ansi_stitch(item : int, mode : int) -> str:
     COLOUR_PAIRINGS = {2: [234, 114, 134],
     4: [234, 178, 129],
     8: [227, 225, 159],
