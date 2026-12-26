@@ -69,7 +69,7 @@ def main_loop(grid : list) -> tuple[int, int]:
         
         #modifies game variables based on action
         if action == "save":
-            save_game(grid)
+            save_game(grid, turns, score)
             turns -= 1
             
         else:
@@ -491,30 +491,54 @@ def get_save_action():
     return action
   
   
-def save_game(grid):
+def save_game(grid, turns, score):
     action = get_save_action()
     if action == "new":
-        file_name = get_file_name()
-        write_save(file_name, grid)
+        file_name, success = get_file_name("create")
+        if success:
+            write_save(file_name, grid, [turns, score])
+        else:
+            print("Save was not written.")
         
     elif action == "load":
-        pass
+        try:
+            file_name, success = get_file_name("load")
+            if success:
+                append_save(file_name, grid, [turns, score])
+            else:
+                print("File name was not given.")
+        except:
+            print("Save failed. Try creating a new file?")
+            
     elif action == "x":
-        pass
+        print("Save canceled.")
     
 
-
-def write_save(file_name : str, grid : list):
+def write_save(file_name : str, grid : list, info : list):
     with open(file_name, "w") as save:
-        save.write("\n")
-        save.write(str(grid))
+        write_info(save, grid, info)
+    print(f"Save completed! Please access it from your folder, with the name {file_name}.")
+    print("Feel free to close the project now - your progress is saved.")
+    
+    
+def append_save(file_name : str, grid : list, info : list):
+    with open(file_name, "a") as save:
+        write_info(save, grid, info)
+    print("Your save has been added to the location you added.")
+
+def write_info(save, grid, info):
+    save.write("\n")
+    save.write(str(grid))
+    save.write(f"{info[0]} {info[1]}")
         
     
-    
-def get_file_name() -> str:
+def get_file_name(mode : str) -> tuple[str, bool]:
+    CREATE_MESSAGE = "What would you like to name your file? (Type '?' to learn about file naming conventions) - or type 'x' to cancel.\n> "
+    LOAD_MESSAGE = "What's the name of your file? (Type 'x' to cancel.)\n> "
     valid_name = False
+    success = False
     while not valid_name:
-        file_name = input("What would you like to name your file? (Type '?' to learn about file naming conventions)\n> ").lower().strip()
+        file_name = input(CREATE_MESSAGE if mode == "create" else LOAD_MESSAGE).lower().strip()
         
         scoreless_name = ""
         for char in file_name:
@@ -523,6 +547,9 @@ def get_file_name() -> str:
         
         if file_name == "?":
             print(FILE_NAMING_GUIDE)
+        elif file_name == "x":
+            print("Okay - canceling.")
+            break
         elif "." in file_name:
             print("Please do not include any filetypes.")
         elif not scoreless_name.isalnum():
@@ -531,10 +558,11 @@ def get_file_name() -> str:
             try:
                 file_name += ".txt"
                 valid_name = True
+                success = True
             except:
                 print("Looks like there was an error creating that file. Please try inputting another name.")
                 
-    return file_name
+    return file_name, success
         
        
        
