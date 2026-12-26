@@ -608,33 +608,50 @@ def recover_game():
         
         
 def parse_contents(contents) -> list:
+    
     items = contents.splitlines()
     if len(items) != 2:
+        print("The contents are wrong")
         return []
-    grid_data = items[0].split(" ")
+    grid_data_a = items[0].split(" ")
+    grid_data = []
+    for value in grid_data_a:
+        if not value == '':
+            grid_data.append(value)
+    
     game_info = items[1]
     #remove all empty items in grid_data
     while " " in grid_data:
         grid_data.remove(" ")
     #check if the length is equal to the thing in grid
     if len(grid_data) != 16:
+        print("Length of data is wrong.")
         return []
     #check if the numbers are all valid
     possible_nums = list(COLOUR_PAIRINGS.keys())
     possible_nums.remove("˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚")
     possible_nums.append(0)
     for value in grid_data:
-        if not value in possible_nums:
+        if not value.isnum():
+            print("Value isn't even a number.")
             return []
+        if not int(value) in possible_nums:
+            print("Impossible numbers contained")
+            return []
+        else:
+            print("Finished selection")
+    print("Got to this step")
         
     #finally, load data
+    print("Loading data")
     grid = []
     number_id = 0
     #go through each row
     for i in range(4):
+        print("Got to the loading step?")
         row = []
-        for i in range(4):
-            row.append(grid_data[number_id])
+        for x in range(4):
+            row.append(int(grid_data[number_id]))
             number_id += 1
         grid.append(row)
         
