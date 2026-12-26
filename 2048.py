@@ -530,19 +530,19 @@ def append_save(file_name : str, grid : list, info : list):
 
 
 def write_info(save, grid, info):
-    save.write("\n")
-    save.write(str(grid))
+    save.write("\n\n")
+    save.write(str(grid) + "\n")
     save.write(f"{info[0]} {info[1]}")
         
     
 def get_file_name(mode : str) -> tuple[str, bool]:
     CREATE_MESSAGE = "What would you like to name your file? (Type '?' to learn about file naming conventions) - or type 'x' to cancel.\n> "
     LOAD_MESSAGE = "What's the name of your file? (Type 'x' to cancel.)\n> "
-    RECOVER_MESSAGE = "Please enter the name of your file that you're recovering data from."
+    RECOVER_MESSAGE = "Please enter the name of your file that you're recovering data from.\n> "
     valid_name = False
     success = False
     while not valid_name:
-        file_name = input(CREATE_MESSAGE if mode == "create" else LOAD_MESSAGE).lower().strip()
+        file_name = input(CREATE_MESSAGE if mode == "create" else LOAD_MESSAGE if mode == "load" else RECOVER_MESSAGE).lower().strip()
         
         scoreless_name = ""
         for char in file_name:
@@ -569,40 +569,54 @@ def get_file_name(mode : str) -> tuple[str, bool]:
     return file_name, success
         
        
-def recover_file():
+def recover_game():
     file_name, success = get_file_name("recover")
     if not success:
         print("blabal")
     try:
         with open(file_name, 'r') as save:
-            contents = save.read().split("\n")
+            contents = save.read().split("\n\n")
+            print(contents)
             if len(contents) > 1:
                 print("Looks like there's more than one save in here. Please select which save you'd like to recover.")
+                contents, success = choose_saves(contents)
+                #validate contsns
     except:
         print("blabal")
         
-    return [grid, score, turns]
+        
 
 
 def choose_saves(contents):
+    success = True
     i = 0
     container_dict = {}
     for object in contents:
+        object = object.strip()
+        i += 1
         print("\n")
-        print(f"{i}. object")
+        print(f"{i}. {object}")
         container_dict[i] = object
-    print("Display complete.")
+    print("\nDisplay complete.")
     valid = False
     while not valid:
         chosen_save = input("Enter the number of the save you'd like to recover. Type 'x' to cancel.\n> ").strip()
-        if not chosen_save.isnumeric():
+        if chosen_save == 'x':
+            success = False
+            contents = ""
+            break
+        elif not chosen_save.isnumeric():
             print("That's not a number.")
         else:
             i = int(chosen_save)
             try:
-                object = container_dict[i]
+                contents = container_dict[i]
+                success = True
+                break
             except:
                 print("The index you entered is not in the range of available inputs.")
+                
+    return contents, success
                 
     
 main()
