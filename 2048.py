@@ -42,7 +42,7 @@ def main():
         
         #waits until player wants to play again, then clears board and iterates again
         get_play_again()
-        print("\033c", end="")
+        #print("\033c", end="")
         
     
 def get_play_again():
@@ -97,7 +97,7 @@ def main_loop(grid : list) -> tuple[int, int]:
             score += score_inc
             grid, game_over = spawn_block(grid)
         
-        print("\033c", end="")#clears screen
+        #print("\033c", end="")#clears screen
         
         if game_over:
             break #if game over, ends the program
@@ -584,13 +584,20 @@ def recover_game():
         print("blabal")
     try:
         with open(file_name, 'r') as save:
-            contents = save.read().split("\n\n")
-            print(contents)
+            initial_contents = save.read().split("\n\n")
+            contents = []
+            id_counter = 0
+            while id_counter < len(initial_contents):
+                if not initial_contents[id_counter].strip() == '':
+                    contents.append(initial_contents[id_counter])
+                id_counter += 1
             if len(contents) > 1:
                 print("Looks like there's more than one save in here. Please select which save you'd like to recover.")
                 contents, success = choose_saves(contents)
                 if success:
                     game_vars = parse_contents(contents)
+            else:
+                game_vars = parse_contents(contents[0])
     except:
         print("blabal")
         
@@ -619,10 +626,19 @@ def parse_contents(contents) -> list:
     for value in grid_data:
         if not value in possible_nums:
             return []
+        
     #finally, load data
     grid = []
+    number_id = 0
+    #go through each row
     for i in range(4):
-        pass
+        row = []
+        for i in range(4):
+            row.append(grid_data[number_id])
+            number_id += 1
+        grid.append(row)
+        
+    print(grid)
     
     
     
