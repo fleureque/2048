@@ -6,6 +6,20 @@ FILE_NAMING_GUIDE = """
 > You MUST avoid spaces and special characters
 > Try using snakecase (eg, 'snake_case') with underscoring and full lowercase
 > Avoid putting in a filetype - this program will automatically do it AFTER. Please only provide a NAME."""
+COLOUR_PAIRINGS = {
+    "˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚": [255, 209, 220],
+    2: [234, 114, 134],
+    4: [234, 178, 129],
+    8: [227, 225, 159],
+    16: [169, 196, 132],
+    32: [93, 147, 123],
+    64: [160, 124, 167],
+    128: [244, 164, 191],
+    256: [245, 209, 182],
+    512: [163, 178, 210],
+    1024: [191, 222, 216],
+    2048: [191, 121, 109]
+    }
 
 
 def main():
@@ -449,20 +463,7 @@ def calculate_paddings(item : int) -> list:
         
         
 def ansi_stitch(item, mode : int) -> str:
-    COLOUR_PAIRINGS = {
-    "˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚": [255, 209, 220],
-    2: [234, 114, 134],
-    4: [234, 178, 129],
-    8: [227, 225, 159],
-    16: [169, 196, 132],
-    32: [93, 147, 123],
-    64: [160, 124, 167],
-    128: [244, 164, 191],
-    256: [245, 209, 182],
-    512: [163, 178, 210],
-    1024: [191, 222, 216],
-    2048: [191, 121, 109]
-    }
+    
     FOREGROUND = "38;2;"
     BACKGROUND = "48;2;"
     
@@ -600,13 +601,33 @@ def recover_game():
         
         
 def parse_contents(contents) -> list:
-    info = contents.splitlines()
-    if len(info) != 2:
+    items = contents.splitlines()
+    if len(items) != 2:
         return []
-    try:
+    grid_data = items[0].split(" ")
+    game_info = items[1]
+    #remove all empty items in grid_data
+    while " " in grid_data:
+        grid_data.remove(" ")
+    #check if the length is equal to the thing in grid
+    if len(grid_data) != 16:
+        return []
+    #check if the numbers are all valid
+    possible_nums = list(COLOUR_PAIRINGS.keys())
+    possible_nums.remove("˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚")
+    possible_nums.append(0)
+    for value in grid_data:
+        if not value in possible_nums:
+            return []
+    #finally, load data
+    grid = []
+    for i in range(4):
         pass
-    except:
-        pass
+    
+    
+    
+     
+    
     
     
     return []
