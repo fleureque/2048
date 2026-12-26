@@ -1,6 +1,6 @@
 import random, copy
 
-INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up", "save"]
+INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up", "save", "recover"]
 SAVE_INPUTS = ["new", "load", "x"]
 FILE_NAMING_GUIDE = """
 > You MUST avoid spaces and special characters
@@ -71,7 +71,9 @@ def main_loop(grid : list) -> tuple[int, int]:
         if action == "save":
             save_game(grid, turns, score)
             turns -= 1
-            
+        elif action == "recover":
+            turns -= 1
+            grid, score, turns = recover_game()
         else:
             grid, score_inc = work_on_action(action, grid)
             score += score_inc
@@ -526,6 +528,7 @@ def append_save(file_name : str, grid : list, info : list):
         write_info(save, grid, info)
     print("Your save has been added to the location you added.")
 
+
 def write_info(save, grid, info):
     save.write("\n")
     save.write(str(grid))
@@ -535,6 +538,7 @@ def write_info(save, grid, info):
 def get_file_name(mode : str) -> tuple[str, bool]:
     CREATE_MESSAGE = "What would you like to name your file? (Type '?' to learn about file naming conventions) - or type 'x' to cancel.\n> "
     LOAD_MESSAGE = "What's the name of your file? (Type 'x' to cancel.)\n> "
+    RECOVER_MESSAGE = "Please enter the name of your file that you're recovering data from."
     valid_name = False
     success = False
     while not valid_name:
@@ -553,20 +557,54 @@ def get_file_name(mode : str) -> tuple[str, bool]:
         elif "." in file_name:
             print("Please do not include any filetypes.")
         elif not scoreless_name.isalnum():
-            print("Please only use letters in the english alphabet.")
+            print("Please use a file with only letters in the english alphabet.")
         else:
             try:
                 file_name += ".txt"
                 valid_name = True
                 success = True
             except:
-                print("Looks like there was an error creating that file. Please try inputting another name.")
+                print("Looks like there was an error handling that file. Please try inputting another name.")
                 
     return file_name, success
         
        
-       
+def recover_file():
+    file_name, success = get_file_name("recover")
+    if not success:
+        print("blabal")
+    try:
+        with open(file_name, 'r') as save:
+            contents = save.read().split("\n")
+            if len(contents) > 1:
+                print("Looks like there's more than one save in here. Please select which save you'd like to recover.")
+    except:
+        print("blabal")
+        
+    return [grid, score, turns]
 
+
+def choose_saves(contents):
+    i = 0
+    container_dict = {}
+    for object in contents:
+        print("\n")
+        print(f"{i}. object")
+        container_dict[i] = object
+    print("Display complete.")
+    valid = False
+    while not valid:
+        chosen_save = input("Enter the number of the save you'd like to recover. Type 'x' to cancel.\n> ").strip()
+        if not chosen_save.isnumeric():
+            print("That's not a number.")
+        else:
+            i = int(chosen_save)
+            try:
+                object = container_dict[i]
+            except:
+                print("The index you entered is not in the range of available inputs.")
+                
+    
 main()
 
 
