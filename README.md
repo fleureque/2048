@@ -3,8 +3,8 @@
 ## Languages 
 Python!
 
-## Demo link
-None right now - will release later. Try copy-pasting the code into your editor for now?
+## Demo link / How to Play
+[This link](https://github.com/fleureque/2048/releases/tag/v1) has the release - please follow the instructions from there
 
 ## What I gained from this project
 - I'd heard of deepcopy before but never used it! This was a fun opportunity to experiment
