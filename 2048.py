@@ -73,7 +73,11 @@ def main_loop(grid : list) -> tuple[int, int]:
             turns -= 1
         elif action == "recover":
             turns -= 1
-            grid, score, turns = recover_game()
+            game_vars = recover_game()
+            if game_vars:
+                grid = game_vars[0]
+                score = game_vars[1]
+                turns = game_vars[2]
         else:
             grid, score_inc = work_on_action(action, grid)
             score += score_inc
@@ -583,6 +587,8 @@ def recover_game():
                 #validate contsns
     except:
         print("blabal")
+        
+    return []
         
         
 
