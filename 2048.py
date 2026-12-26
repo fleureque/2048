@@ -535,7 +535,11 @@ def append_save(file_name : str, grid : list, info : list):
 
 def write_info(save, grid, info):
     save.write("\n\n")
-    save.write(str(grid) + "\n")
+    grid_line = ""
+    for row in grid:
+        for item in row:
+            grid_line += str(item) + " "
+    save.write(str(grid_line) + "\n")
     save.write(f"{info[0]} {info[1]}")
         
     
@@ -584,14 +588,28 @@ def recover_game():
             if len(contents) > 1:
                 print("Looks like there's more than one save in here. Please select which save you'd like to recover.")
                 contents, success = choose_saves(contents)
-                #validate contsns
+                if success:
+                    game_vars = parse_contents(contents)
     except:
         print("blabal")
         
+    try:
+        return game_vars
+    except:
+        return []
+        
+        
+def parse_contents(contents) -> list:
+    info = contents.splitlines()
+    if len(info) != 2:
+        return []
+    try:
+        pass
+    except:
+        pass
+    
+    
     return []
-        
-        
-
 
 def choose_saves(contents):
     success = True
