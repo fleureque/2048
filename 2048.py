@@ -1,6 +1,6 @@
 import random, copy, typing
 
-INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up", "save", "recover"]
+INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up", "save", "recover", "?"]
 SAVE_INPUTS = ["new", "load", "x"]
 FILE_NAMING_GUIDE = """
 > You MUST avoid spaces and special characters
@@ -20,7 +20,16 @@ COLOUR_PAIRINGS = {
     1024: [191, 222, 216],
     2048: [191, 121, 109]
     }
-
+COMMAND_GUIDE = """
+List of available commands:
+> 'w' and 'up': swipes the board up!
+> 'a' and 'left': swipes the board left
+> 's' and 'down': swipes the board downwards
+> 'd' and 'right': swipes the board right!
+> 'save': saves your game into a file so you can play it another time :)
+> 'recover': loads your previous game up (WARNING: you'll lose your current game, so save that first!)
+> '?': access this commands sheet
+"""
 
 def main():
     """Main program hosting the game"""
@@ -99,6 +108,8 @@ def main_loop(grid : list) -> tuple[int, int]:
                 turns = game_objects["turns"]
                 score = game_objects["score"]
                 grid = game_objects["grid"]
+        elif action == "?":
+            print("COMMAND GUIDE")
         else:
             grid, score_inc = work_on_action(action, grid)
             score += score_inc
@@ -741,7 +752,8 @@ main()
 #SCORE COUNTER ✅
 #UP MERGE ✅
 #UP SLIDE ✅
-#PLAY AGAIN FEATURE INSTEAD OF ENDING PROGRAM
-#FILE WRITING SYSTEM TO KEEP TRACK OF OLD SCORE
+#PLAY AGAIN FEATURE INSTEAD OF ENDING PROGRAM ✅
+#FILE WRITING SYSTEM TO KEEP TRACK OF OLD SCORE ✅
 #ACTUALLY IDK MAYBE I'LL FOLLOW THE OG GAME AND ASSIGN COLOURS TO EACH NUMBER?  ✅
 #A PRETTIER END SCREEN 🟠
+#? FEATURE TO ALLOW USER TO ACCESS A GUIDE
