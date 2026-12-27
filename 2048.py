@@ -109,7 +109,7 @@ def main_loop(grid : list) -> tuple[int, int]:
                 score = game_objects["score"]
                 grid = game_objects["grid"]
         elif action == "?":
-            print("COMMAND GUIDE")
+            new_alert = COMMAND_GUIDE
         else:
             grid, score_inc = work_on_action(action, grid)
             score += score_inc
