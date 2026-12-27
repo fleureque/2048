@@ -1,4 +1,4 @@
-import random, copy
+import random, copy, typing
 
 INPUTS = ["w", "a", "s", "d", "left", "right", "down", "up", "save", "recover"]
 SAVE_INPUTS = ["new", "load", "x"]
@@ -498,7 +498,7 @@ def get_save_action():
     return action
   
   
-def save_game(grid, turns, score):
+def save_game(grid : list, turns : int, score : int):
     action = get_save_action()
     if action == "new":
         file_name, success = get_file_name("create")
@@ -534,7 +534,7 @@ def append_save(file_name : str, grid : list, info : list):
     print("Your save has been added to the location you added.")
 
 
-def write_info(save, grid, info):
+def write_info(save : typing.TextIO, grid : list, info : list):
     save.write("\n\n")
     grid_line = ""
     for row in grid:
@@ -602,10 +602,9 @@ def recover_game() -> dict:
         print("There was an error getting your save.")
         
     return game_objects
+           
         
-        
-        
-def parse_contents(contents) -> dict:
+def parse_contents(contents : str) -> dict:
     
     items = contents.splitlines()
     if len(items) != 2:
@@ -662,7 +661,8 @@ def parse_contents(contents) -> dict:
     
     return {"turns": turns, "score": score, "grid": grid}
 
-def choose_saves(contents):
+
+def choose_saves(contents : list) -> tuple[str, bool]:
     success = True
     i = 0
     container_dict = {}
@@ -678,20 +678,20 @@ def choose_saves(contents):
         chosen_save = input("Enter the number of the save you'd like to recover. Type 'x' to cancel.\n> ").strip()
         if chosen_save == 'x':
             success = False
-            contents = ""
+            item = ""
             break
         elif not chosen_save.isnumeric():
             print("That's not a number.")
         else:
             i = int(chosen_save)
             try:
-                contents = container_dict[i]
+                item = container_dict[i]
                 success = True
                 break
             except:
                 print("The index you entered is not in the range of available inputs.")
                 
-    return contents, success
+    return item, success
                 
     
 main()
