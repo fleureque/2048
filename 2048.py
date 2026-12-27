@@ -87,11 +87,11 @@ def main_loop(grid : list) -> tuple[int, int]:
             turns -= 1
         elif action == "recover":
             turns -= 1
-            game_vars = recover_game()
-            if game_vars:
-                grid = game_vars[0]
-                score = game_vars[1]
-                turns = game_vars[2]
+            game_objects = recover_game()
+            if len(game_objects) == 3:
+                turns = game_objects["turns"]
+                score = game_objects["score"]
+                grid = game_objects["grid"]
         else:
             grid, score_inc = work_on_action(action, grid)
             score += score_inc
@@ -578,7 +578,7 @@ def get_file_name(mode : str) -> tuple[str, bool]:
     return file_name, success
         
        
-def recover_game():
+def recover_game() -> dict:
     file_name, success = get_file_name("recover")
     if not success:
         print("blabal")
@@ -595,52 +595,47 @@ def recover_game():
                 print("Looks like there's more than one save in here. Please select which save you'd like to recover.")
                 contents, success = choose_saves(contents)
                 if success:
-                    game_vars = parse_contents(contents)
+                    game_objects = parse_contents(contents)
             else:
-                game_vars = parse_contents(contents[0])
+                game_objects = parse_contents(contents[0])
     except:
-        print("blabal")
+        print("There was an error getting your save.")
         
-    try:
-        return game_vars
-    except:
-        return []
+    return game_objects
         
         
-def parse_contents(contents) -> list:
+        
+def parse_contents(contents) -> dict:
     
     items = contents.splitlines()
     if len(items) != 2:
         print("The contents are wrong")
-        return []
+        return {}
     grid_data_a = items[0].split(" ")
     grid_data = []
     for value in grid_data_a:
         if not value == '':
             grid_data.append(value)
     
-    game_info = items[1]
+    game_info = items[1].split(" ")
     #remove all empty items in grid_data
     while " " in grid_data:
         grid_data.remove(" ")
     #check if the length is equal to the thing in grid
     if len(grid_data) != 16:
         print("Length of data is wrong.")
-        return []
+        return {}
     #check if the numbers are all valid
     possible_nums = list(COLOUR_PAIRINGS.keys())
+    
     possible_nums.remove("˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚")
     possible_nums.append(0)
-    for value in grid_data:
-        if not value.isnum():
-            print("Value isn't even a number.")
-            return []
-        if not int(value) in possible_nums:
+    for x in grid_data:
+        if x.isnumeric():
+            x = int(x)
+        if not x in possible_nums:
             print("Impossible numbers contained")
-            return []
-        else:
-            print("Finished selection")
-    print("Got to this step")
+            return {}
         
     #finally, load data
     print("Loading data")
@@ -648,22 +643,24 @@ def parse_contents(contents) -> list:
     number_id = 0
     #go through each row
     for i in range(4):
-        print("Got to the loading step?")
         row = []
         for x in range(4):
             row.append(int(grid_data[number_id]))
             number_id += 1
         grid.append(row)
         
-    print(grid)
+    #look at turns/score info now
+    if len(game_info) == 2:
+        try:
+            turns = int(game_info[0])
+            score = int(game_info[1])
+        except:
+            print("The form of the turns/score was not numeric.")
+    else:
+        print("Too many items to parse")
+        return {}
     
-    
-    
-     
-    
-    
-    
-    return []
+    return {"turns": turns, "score": score, "grid": grid}
 
 def choose_saves(contents):
     success = True
