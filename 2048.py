@@ -106,7 +106,7 @@ def main_loop(grid : list) -> tuple[int, int]:
             
         print("Alert " + new_alert)
         
-        #print("\033c", end="")#clears screen
+        print("\033c", end="")#clears screen
         
         if game_over:
             break #if game over, ends the program
@@ -627,13 +627,11 @@ def recover_game() -> tuple[dict, str]:
                 game_objects, alert = parse_contents(contents[0])
     except:
         game_objects = {}
-        alert = "\nThere was an error getting your save.
+        alert = "\nThere was an error getting your save."
         
         
     if game_objects != {}:
-        alert = "\nSuccess! Data loaded into the file."
-        
-    print("unicorn" + alert)
+        alert = "\nSuccess! Save data loaded into your current game."
         
     return game_objects, alert
            
