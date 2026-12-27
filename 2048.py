@@ -89,8 +89,7 @@ def main_loop(grid : list) -> tuple[int, int]:
         
         #modifies game variables based on action
         if action == "save":
-            new_alert = save_game(grid, turns, score, alert)
-            print(new_alert)
+            new_alert = save_game(grid, turns, score)
             turns -= 1
         elif action == "recover":
             turns -= 1
@@ -104,8 +103,10 @@ def main_loop(grid : list) -> tuple[int, int]:
             grid, score_inc = work_on_action(action, grid)
             score += score_inc
             grid, game_over = spawn_block(grid)
+            
+        print("Alert " + new_alert)
         
-        print("\033c", end="")#clears screen
+        #print("\033c", end="")#clears screen
         
         if game_over:
             break #if game over, ends the program
@@ -511,14 +512,17 @@ def get_save_action():
     return action
   
   
-def save_game(grid : list, turns : int, score : int, alert : str):
+def save_game(grid : list, turns : int, score : int):
+    
+    
     action = get_save_action()
+    alert = ""
     if action == "new":
         file_name, success = get_file_name("create")
         if success:
-            alert += write_save(file_name, grid, [turns, score], alert)
+            alert = write_save(file_name, grid, [turns, score], alert)
         else:
-            alert += "\nSave was not written."
+            alert = "\nSave was not written."
         
     elif action == "load":
         try:
@@ -526,12 +530,16 @@ def save_game(grid : list, turns : int, score : int, alert : str):
             if success:
                 append_save(file_name, grid, [turns, score], alert)
             else:
-                alert += "\nFile name was not given."
+                alert = "\nFile name was not given."
         except:
-            alert += "\nSave failed. Try creating a new file?"
+            alert = "\nSave failed. Try creating a new file?"
             
     elif action == "x":
-        alert += "\nSave canceled."
+        alert = "\nSave canceled."
+        
+    if alert == "":
+        alert = "Successfully saved! You can access your save from this file: " + file_name
+    
         
     return alert
     
@@ -619,12 +627,20 @@ def recover_game() -> tuple[dict, str]:
                 game_objects, alert = parse_contents(contents[0])
     except:
         game_objects = {}
-        alert = "\nThere was an error getting your save."
+        alert = "\nThere was an error getting your save.
+        
+        
+    if game_objects != {}:
+        alert = "\nSuccess! Data loaded into the file."
+        
+    print("unicorn" + alert)
         
     return game_objects, alert
            
         
 def parse_contents(contents : str) -> tuple[dict, str]:
+    
+    alert = ""
     
     items = contents.splitlines()
     if len(items) != 2:
@@ -678,6 +694,9 @@ def parse_contents(contents : str) -> tuple[dict, str]:
         alert = "\nFail: Too many items to parse"
         return {}, alert
     
+    if alert == "":
+        alert = "Success! Save loaded into your game."
+        
     return {"turns": turns, "score": score, "grid": grid}, alert
 
 
