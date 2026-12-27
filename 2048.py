@@ -66,9 +66,12 @@ def main_loop(grid : list) -> tuple[int, int]:
     
     score = 0
     turns = 0
+    alert = ""
     
     game_over = False
     while not game_over:
+        
+        new_alert = ""
         
         #display + edit stats
         print(ansi_stitch("˚.⋆꒰১ ໒꒱⋆.˚ 2048 ˚.⋆꒰১ ໒꒱⋆.˚", 0))
@@ -78,12 +81,16 @@ def main_loop(grid : list) -> tuple[int, int]:
         #displays the grid
         display_grid(grid) 
         
+        #display persistent alert
+        print(alert)
+        
         #gets player's action
         action = get_action()
         
         #modifies game variables based on action
         if action == "save":
-            save_game(grid, turns, score)
+            new_alert = save_game(grid, turns, score, alert)
+            print(new_alert)
             turns -= 1
         elif action == "recover":
             turns -= 1
@@ -97,10 +104,15 @@ def main_loop(grid : list) -> tuple[int, int]:
             score += score_inc
             grid, game_over = spawn_block(grid)
         
-        #print("\033c", end="")#clears screen
+        print("\033c", end="")#clears screen
         
         if game_over:
             break #if game over, ends the program
+        
+        if not new_alert:
+            alert = ""
+        else:
+            alert = new_alert
     
     return score, turns
         
@@ -498,40 +510,46 @@ def get_save_action():
     return action
   
   
-def save_game(grid : list, turns : int, score : int):
+def save_game(grid : list, turns : int, score : int, alert : str):
     action = get_save_action()
     if action == "new":
         file_name, success = get_file_name("create")
         if success:
-            write_save(file_name, grid, [turns, score])
+            alert += write_save(file_name, grid, [turns, score], alert)
         else:
-            print("Save was not written.")
+            alert += "\nSave was not written."
         
     elif action == "load":
         try:
             file_name, success = get_file_name("load")
             if success:
-                append_save(file_name, grid, [turns, score])
+                append_save(file_name, grid, [turns, score], alert)
             else:
-                print("File name was not given.")
+                alert += "\nFile name was not given."
         except:
-            print("Save failed. Try creating a new file?")
+            alert += "\nSave failed. Try creating a new file?"
             
     elif action == "x":
-        print("Save canceled.")
+        alert += "\nSave canceled."
+        
+    return alert
     
 
-def write_save(file_name : str, grid : list, info : list):
+def write_save(file_name : str, grid : list, info : list, alert : str) -> str:
     with open(file_name, "w") as save:
         write_info(save, grid, info)
-    print(f"Save completed! Please access it from your folder, with the name {file_name}.")
-    print("Feel free to close the project now - your progress is saved.")
+    alert += (f"Save completed! Please access it from your folder, with the name {file_name}.\n" +
+    "Feel free to close the project now - your progress is saved.")
+
+    return alert
     
     
-def append_save(file_name : str, grid : list, info : list):
+def append_save(file_name : str, grid : list, info : list, alert : str):
     with open(file_name, "a") as save:
         write_info(save, grid, info)
-    print("Your save has been added to the location you added.")
+    alert += "Your save has been added to the location you added."
+    
+    return alert
 
 
 def write_info(save : typing.TextIO, grid : list, info : list):
